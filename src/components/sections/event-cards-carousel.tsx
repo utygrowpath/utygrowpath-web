@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useRef, useEffect, useCallback } from "react";
+import { SmoothImage } from "@/components/ui/smooth-image";
 
 export interface EventCardItem {
   title: string;
@@ -161,11 +161,12 @@ export function EventCardsCarousel({ items }: EventCardsCarouselProps) {
               key={idx}
               className="group relative flex shrink-0 w-[var(--card-width)] flex-col justify-end overflow-hidden rounded-2xl bg-white text-left text-[#30302f] shadow-lg aspect-[4/5] sm:aspect-[3/4]"
             >
-              <Image
+              <SmoothImage
                 src={event.image}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 alt={event.alt}
+                shellClassName="absolute inset-0"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div

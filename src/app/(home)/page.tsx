@@ -9,6 +9,7 @@ import { KilasBalikSection } from "@/components/sections/kilas-balik-section";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
 import { CompetitionBentoSection, type CompetitionItem } from "@/components/sections/competition-bento-section";
 import { EventCardsCarousel } from "@/components/sections/event-cards-carousel";
+import { SmoothImage } from "@/components/ui/smooth-image";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 const season4 = "/images/2026/season4";
@@ -210,7 +211,7 @@ export default function HomePage() {
             <Image src={`${season4}/motif/motif5.svg`} width={160} height={160} alt="" className="pointer-events-none absolute -left-3 bottom-3 -rotate-2 z-10 w-20 opacity-85 sm:-left-5 sm:w-24" />
             <Image src={`${season4}/motif/motif3.png`} width={150} height={150} alt="" className="pointer-events-none absolute -right-2 top-1 rotate-2 z-10 w-16 opacity-90 sm:right-3 sm:w-20" />
             <div className="relative aspect-[5/4] w-full" style={{ clipPath: "polygon(49% 0%, 60% 5%, 66% 1%, 73% 12%, 83% 16%, 80% 25%, 93% 34%, 88% 43%, 100% 52%, 91% 63%, 96% 72%, 83% 79%, 78% 94%, 66% 89%, 56% 100%, 46% 91%, 35% 97%, 28% 86%, 17% 88%, 16% 77%, 4% 69%, 10% 58%, 0% 50%, 8% 40%, 5% 30%, 19% 25%, 24% 14%, 36% 18%)" }}>
-              <Image src={`${season4}/dokumentasi/docum1.webp`} fill sizes="(max-width: 768px) 100vw, 480px" alt="Tenant berinteraksi dengan pengunjung di Growpath" className="object-cover" />
+              <SmoothImage src={`${season4}/dokumentasi/docum1.webp`} fill sizes="(max-width: 768px) 100vw, 480px" alt="Tenant berinteraksi dengan pengunjung di Growpath" shellClassName="absolute inset-0" className="object-cover" />
             </div>
           </div>
           <div data-reveal-item="right" className="max-w-xl md:order-1">
@@ -246,16 +247,16 @@ export default function HomePage() {
           <div className="space-y-6">
             <div data-reveal-item="up" className="rounded-xl bg-white p-5 sm:p-8">
               <h3 className="mb-5 text-center text-sm font-semibold">Sponsor</h3>
-              <Image src={`${season4}/sponsorship/sponsor.png`} width={1100} height={400} alt="Logo sponsor UTY Growpath Expo Season 4" className="mx-auto h-auto max-h-80 w-full object-contain" />
+              <SmoothImage src={`${season4}/sponsorship/sponsor.png`} width={1100} height={400} alt="Logo sponsor UTY Growpath Expo Season 4" shellClassName="mx-auto block w-full" className="h-auto max-h-80 w-full object-contain" />
             </div>
             <div data-reveal-stagger className="grid gap-6 md:grid-cols-2">
               <div data-reveal-item="up" className="rounded-xl bg-white p-6 sm:p-8">
                 <h3 className="mb-6 text-center text-sm font-semibold">Media partner</h3>
-                <Image src={`${season4}/sponsorship/medpart.png`} width={1100} height={300} alt="Logo media partner UTY Growpath Expo Season 4" className="mx-auto h-auto max-h-64 w-full object-contain" />
+                <SmoothImage src={`${season4}/sponsorship/medpart.png`} width={1100} height={300} alt="Logo media partner UTY Growpath Expo Season 4" shellClassName="mx-auto block w-full" className="h-auto max-h-64 w-full object-contain" />
               </div>
               <div data-reveal-item="up" className="rounded-xl bg-white p-6 sm:p-8">
                 <h3 className="mb-6 text-center text-sm font-semibold">Bersama UTY</h3>
-                <Image src={`${season4}/sponsorship/univ.png`} width={768} height={432} alt="Informasi Universitas Teknologi Yogyakarta" className="mx-auto h-auto max-h-64 w-full object-contain" />
+                <SmoothImage src={`${season4}/sponsorship/univ.png`} width={768} height={432} alt="Informasi Universitas Teknologi Yogyakarta" shellClassName="mx-auto block w-full" className="h-auto max-h-64 w-full object-contain" />
               </div>
             </div>
           </div>

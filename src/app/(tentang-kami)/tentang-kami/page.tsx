@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { Container } from "@/components/layout/container";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
+import { SmoothImage } from "@/components/ui/smooth-image";
 import { siteConfig } from "@/config/site";
 
 const seasonStories = [
@@ -219,11 +220,12 @@ export default function TentangKamiPage() {
                             </div>
                           ) : (
                             <>
-                              <Image
+                              <SmoothImage
                                 src={story.image}
                                 fill
                                 sizes="(max-width: 768px) 100vw, 42vw"
                                 alt={story.alt}
+                                shellClassName="absolute inset-0"
                                 className="object-cover"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -320,11 +322,12 @@ export default function TentangKamiPage() {
                             </p>
                           </div>
                         ) : (
-                          <Image
+                          <SmoothImage
                             src={story.image}
                             fill
                             sizes="42vw"
                             alt={story.alt}
+                            shellClassName="absolute inset-0"
                             className="object-cover transition-transform duration-500 hover:scale-[1.04]"
                           />
                         )}

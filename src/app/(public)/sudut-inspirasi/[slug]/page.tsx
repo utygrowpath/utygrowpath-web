@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Container } from "@/components/layout/container";
+import { SmoothImage } from "@/components/ui/smooth-image";
 import {
   getInspirationPostBySlug,
   inspirationPosts,
@@ -142,12 +143,13 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
                       key={idx}
                       className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_36px_-20px_rgba(43,72,105,0.35)]"
                     >
-                      <Image
+                      <SmoothImage
                         src={imgSrc}
                         fill
                         priority={idx === 0}
                         sizes="(max-width: 768px) 50vw, 384px"
                         alt={`${post.title} - Footage ${idx + 1}`}
+                        shellClassName="absolute inset-0"
                         className="object-cover transition-transform duration-500 hover:scale-105"
                       />
                     </div>
@@ -167,12 +169,13 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
             if (isLandscape) {
               return (
                 <div className="relative mx-auto w-full max-w-3xl aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_36px_-20px_rgba(43,72,105,0.35)]">
-                  <Image
+                  <SmoothImage
                     src={singleImg}
                     fill
                     priority
                     sizes="(max-width: 768px) 100vw, 768px"
                     alt={post.title}
+                    shellClassName="absolute inset-0"
                     className="object-cover transition-transform duration-500 hover:scale-105"
                   />
                 </div>
@@ -182,12 +185,13 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
             // Default: Potret 1 foto
             return (
               <div className="relative mx-auto w-full max-w-[380px] aspect-[3/4] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_36px_-20px_rgba(43,72,105,0.35)]">
-                <Image
+                <SmoothImage
                   src={singleImg}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 380px"
                   alt={post.title}
+                  shellClassName="absolute inset-0"
                   className="object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
@@ -293,11 +297,12 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
               >
                 {/* Image Container with native poster aspect ratio */}
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#fbf6ed]">
-                  <Image
+                  <SmoothImage
                     src={relatedPost.image || "/images/2026/season4/dokumentasi/docum1.webp"}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
                     alt={relatedPost.title}
+                    shellClassName="absolute inset-0"
                     className="object-contain p-2.5 transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   {/* Subtle inner top-edge vignette */}

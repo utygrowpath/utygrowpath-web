@@ -337,7 +337,8 @@ body {
   .animate-hero-left,
   .animate-hero-right,
   .animate-float-slow,
-  .animate-float-reverse {
+  .animate-float-reverse,
+  .shimmer-placeholder {
     opacity: 1;
     transform: none;
     transition: none;
