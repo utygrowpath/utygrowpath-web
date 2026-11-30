@@ -79,7 +79,9 @@ export default function PendaftaranUmumPage() {
             </p>
             <div data-reveal-item="up" className="mt-2 flex flex-wrap justify-center gap-3">
               <Link
-                href="/submission"
+                href="https://forms.gle/FsNHRyf3o4xbq7f67"
+                target="_blank"
+                rel = "noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#e13b43] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c92e37]"
               >
                 Daftar sekarang
@@ -273,7 +275,9 @@ export default function PendaftaranUmumPage() {
           </div>
           <div data-reveal-item="right" className="flex flex-col text-right items-center gap-3 md:items-end">
             <Link
-              href="/submission"
+              href="https://forms.gle/FsNHRyf3o4xbq7f67"
+              target="_blank"
+              rel = "noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#30302f] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f1f1e]"
             >
               Daftar sekarang
