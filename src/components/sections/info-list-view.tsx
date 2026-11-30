@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+import { SmoothImage } from "@/components/ui/smooth-image";
 import type { InfoPost } from "@/types/content";
 import { formatDate } from "@/lib/format-date";
 
@@ -66,13 +66,14 @@ export function InfoListView({ posts }: InfoListViewProps) {
             {/* Left Circular Badge Logo */}
             <div className="flex shrink-0 items-center justify-center self-start sm:self-center">
                 <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-[#eadbbd] bg-gradient-to-br from-[#fffdf8] to-[#fff5df] p-3 shadow-inner sm:h-28 sm:w-28">
-                  <Image
-                  src={post.image || "/images/2026/season4/logo/gowpaths4.png"}
-                  width={140}
-                  height={140}
-                  alt="Logo emblem"
-                  className="h-16 w-16 object-contain transition-transform duration-500 ease-in-out group-hover:scale-105 sm:h-20 sm:w-20"
-                />
+                  <SmoothImage
+                   src={post.image || "/images/2026/season4/logo/gowpaths4.png"}
+                   width={140}
+                   height={140}
+                   alt="Logo emblem"
+                   shellClassName="block h-16 w-16 sm:h-20 sm:w-20"
+                   className="h-16 w-16 object-contain transition-transform duration-500 ease-in-out group-hover:scale-105 sm:h-20 sm:w-20"
+                 />
               </div>
             </div>
 

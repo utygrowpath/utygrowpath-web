@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { SmoothImage } from "@/components/ui/smooth-image";
 
 interface FlashbackItem {
   src: string;
@@ -138,11 +139,12 @@ export function KilasBalikSection() {
                 className={`group relative w-64 sm:w-80 shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-white p-1.5 shadow-[0_12px_28px_-10px_rgba(43,72,105,0.2)] transition-all duration-500 ease-out hover:z-30 hover:scale-105 hover:shadow-[0_24px_48px_-12px_rgba(43,72,105,0.35)] ${photo.tilt}`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#f8e9c9]/25">
-                  <Image
+                  <SmoothImage
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes="(max-width: 640px) 256px, 320px"
+                    shellClassName="absolute inset-0"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -161,11 +163,12 @@ export function KilasBalikSection() {
                 className={`group relative w-64 sm:w-80 shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-white p-1.5 shadow-[0_12px_28px_-10px_rgba(43,72,105,0.2)] transition-all duration-500 ease-out hover:z-30 hover:scale-105 hover:shadow-[0_24px_48px_-12px_rgba(43,72,105,0.35)] ${photo.tilt}`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#f8e9c9]/25">
-                  <Image
+                  <SmoothImage
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes="(max-width: 640px) 256px, 320px"
+                    shellClassName="absolute inset-0"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -180,11 +183,12 @@ export function KilasBalikSection() {
       <div className="relative z-10 mt-16 sm:mt-24 pt-6 sm:pt-10">
         <Container data-reveal-stagger className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <div data-reveal-item="left" className="relative mx-auto w-full max-w-[460px]">
-            <Image
+            <SmoothImage
               src="/images/2026/season4/dokumentasi/docum2.webp"
               width={373}
               height={250}
               alt="Suasana kunjungan ke kegiatan Growpath"
+              shellClassName="block w-full rounded-xl"
               className="aspect-[3/2] w-full rounded-xl object-cover shadow-md"
             />
             <div className="absolute -bottom-4 right-4 rounded-md bg-[#e13b43] px-4 py-2 text-sm font-semibold text-white shadow-md">

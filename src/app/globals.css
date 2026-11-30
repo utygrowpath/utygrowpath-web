@@ -39,7 +39,7 @@ html.splash-active::before {
 
 .smooth-image-shell {
   overflow: hidden;
-  background-color: #f5ede0;
+  background-color: transparent;
 }
 
 .smooth-image-shimmer {
@@ -337,7 +337,8 @@ body {
   .animate-hero-left,
   .animate-hero-right,
   .animate-float-slow,
-  .animate-float-reverse {
+  .animate-float-reverse,
+  .shimmer-placeholder {
     opacity: 1;
     transform: none;
     transition: none;
