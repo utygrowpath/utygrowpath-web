@@ -8,12 +8,12 @@ import { ParticipantStats } from "@/components/sections/participant-stats";
 import { KilasBalikSection } from "@/components/sections/kilas-balik-section";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
 import { CompetitionBentoSection, type CompetitionItem } from "@/components/sections/competition-bento-section";
+import { OpenTalentSection } from "@/components/sections/open-talent-section";
 import { EventCardsCarousel } from "@/components/sections/event-cards-carousel";
 import { SmoothImage } from "@/components/ui/smooth-image";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 const season4 = "/images/2026/season4";
-// Isi dengan ID video YouTube resmi saat tautannya sudah tersedia.
 const youtubeVideoId = "";
 
 export const metadata: Metadata = {
@@ -237,8 +237,8 @@ export default function HomePage() {
       </section>
 
       <section className="relative isolate overflow-hidden bg-[#f6ebd5] py-16 sm:py-20">
-        <Image src={`${season4}/motif/motif2.png`} width={180} height={180} alt="" className="pointer-events-none absolute -bottom-8 left-2 w-28 opacity-[0.12] sm:left-10 sm:w-36" />
-        <Image src={`${season4}/motif/motif3.png`} width={200} height={200} alt="" className="pointer-events-none absolute -right-3 top-3 w-28 opacity-[0.12] sm:right-8 sm:w-40" />
+        <Image src={`${season4}/motif/motif2.png`} width={180} height={180} alt="" className="pointer-events-none absolute bottom-10 -left-2 w-28 opacity-[0.12] sm:left-10 sm:w-36" />
+        <Image src={`${season4}/motif/motif3.png`} width={200} height={200} alt="" className="pointer-events-none absolute -right-3 top-10 w-28 opacity-[0.12] sm:right-8 sm:w-40" />
         <Container className="relative">
           <div data-reveal-item="up" className="mx-auto mb-10 max-w-2xl text-center">
             <p className="mb-2 text-sm font-semibold text-[#528bdd]">Terima kasih atas dukungannya</p>
@@ -247,18 +247,32 @@ export default function HomePage() {
           <div className="space-y-6">
             <div data-reveal-item="up" className="rounded-xl bg-white p-5 sm:p-8">
               <h3 className="mb-5 text-center text-sm font-semibold">Sponsor</h3>
-              <SmoothImage src={`${season4}/sponsorship/sponsor.png`} width={1100} height={400} alt="Logo sponsor UTY Growpath Expo Season 4" shellClassName="mx-auto block w-full" className="h-auto max-h-80 w-full object-contain" />
+              <SmoothImage src={`${season4}/sponsorship/sponsor.png`} width={1100} height={400} alt="Logo sponsor UTY Growpath Expo Season 4" shellClassName="block w-full" className="h-auto max-h-80 w-full object-contain" />
             </div>
             <div data-reveal-stagger className="grid gap-6 md:grid-cols-2">
               <div data-reveal-item="up" className="rounded-xl bg-white p-6 sm:p-8">
                 <h3 className="mb-6 text-center text-sm font-semibold">Media partner</h3>
-                <SmoothImage src={`${season4}/sponsorship/medpart.png`} width={1100} height={300} alt="Logo media partner UTY Growpath Expo Season 4" shellClassName="mx-auto block w-full" className="h-auto max-h-64 w-full object-contain" />
+                <SmoothImage src={`${season4}/sponsorship/medpart.png`} width={1100} height={300} alt="Logo media partner UTY Growpath Expo Season 4" shellClassName="block w-full" className="h-auto max-h-64 w-full object-contain" />
               </div>
               <div data-reveal-item="up" className="rounded-xl bg-white p-6 sm:p-8">
                 <h3 className="mb-6 text-center text-sm font-semibold">Bersama UTY</h3>
-                <SmoothImage src={`${season4}/sponsorship/univ.png`} width={768} height={432} alt="Informasi Universitas Teknologi Yogyakarta" shellClassName="mx-auto block w-full" className="h-auto max-h-64 w-full object-contain" />
+                <SmoothImage src={`${season4}/sponsorship/univ.png`} width={768} height={432} alt="Informasi Universitas Teknologi Yogyakarta" shellClassName="block w-full" className="h-auto max-h-64 w-full object-contain" />
               </div>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="relative isolate overflow-hidden bg-[#f8e9c9] py-12 sm:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]" style={{ backgroundImage: `url('${season4}/motif/motif2.png')`, backgroundSize: "150px" }} />
+        <Container data-reveal-stagger>
+          <div data-reveal-item="up" className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p className="mb-2 text-sm font-semibold text-[#8d493a]">Ekspresikan bakatmu di panggung</p>
+            <h2 className="text-3xl font-bold text-[#30302f] sm:text-4xl">Open Talent Expo</h2>
+          </div>
+
+          <div data-reveal-item="up">
+            <OpenTalentSection />
           </div>
         </Container>
       </section>
@@ -269,7 +283,6 @@ export default function HomePage() {
           <div data-reveal-item="up" className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
             <p className="mb-2 text-sm font-semibold text-[#8d493a]">Tunjukkan bakat dan karyamu</p>
             <h2 className="text-3xl font-bold text-[#30302f] sm:text-4xl">Lomba Season 4</h2>
-            <p className="mt-3 text-sm text-[#594a37] sm:text-base">Pilih cabang lomba dan bersiap untuk berkarya bersama Growpath.</p>
           </div>
 
           <div data-reveal-item="up">
