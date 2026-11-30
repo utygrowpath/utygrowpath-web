@@ -199,7 +199,12 @@ export default function KontakPage() {
                   <div className="mt-1 space-y-1 text-sm leading-6 font-normal text-[#2b4869]">
                     {siteConfig.phones.map((phone) => (
                       <p key={phone.tel}>
-                        <a href={`tel:${phone.tel}`} className="hover:underline">
+                        <a
+                          href={`https://wa.me/${phone.tel.replace(/^\+/, "")}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline"
+                        >
                           {phone.number}
                         </a>
                         <span>{` (${phone.contact})`}</span>

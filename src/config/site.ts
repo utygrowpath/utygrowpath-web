@@ -16,8 +16,8 @@ export const siteConfig = {
   address:
     "Jl. Siliwangi Jl. Jombor Lor, Mlati Krajan, Sendangadi, Kec. Mlati, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55284 (UTY Kampus 1)",
   phones: [
-    { number: "+62 812-7466-5794", contact: "Caya", tel: "+6281274665794" },
-    { number: "+62 823-2562-8623", contact: "Pak Puji", tel: "+6282325628623" },
+    { number: "+62 812-3914-4964", contact: "Thania", tel: "+6281239144964" },
+    { number: "+62 852-9258-0054", contact: "Pak Adi", tel: "+6285292580054" },
   ],
   socials: {
     instagram: "https://www.instagram.com/utygrowpath.expo?xtok=eXQ2dzlnY2wxYmNh",
