@@ -13,7 +13,7 @@ const TALENT_ITEMS: {
   description: string;
   motif: string;
   icon: TalentIconType;
-  variant: "maroon" | "blue" | "light";
+  variant: "maroon" | "blue" | "light" | "green";
   span: string;
   formUrl: string;
   motifClassName?: string;
@@ -27,9 +27,22 @@ const TALENT_ITEMS: {
     motif: `${SEASON4_MOTIF}/motif2.png`,
     icon: "band",
     variant: "maroon",
-    span: "lg:col-span-7",
+    span: "lg:col-span-5",
     formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
     motifClassName: "-right-6 -top-6 w-36",
+  },
+  {
+    id: "tari-tradisional",
+    title: "Tari Tradisional",
+    badge: "Open Talent",
+    description:
+      "Tampilkan tarian terbaikmu dan meriahkan panggung expo.",
+    motif: `${SEASON4_MOTIF}/motif6.svg`,
+    icon: "tradisional",
+    variant: "blue",
+    span: "lg:col-span-3",
+    formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
+    motifClassName: "-right-6 -top-6 w-30",
   },
   {
     id: "solo-vocal",
@@ -40,7 +53,7 @@ const TALENT_ITEMS: {
     motif: `${SEASON4_MOTIF}/motif3.png`,
     icon: "vocal",
     variant: "light",
-    span: "lg:col-span-5",
+    span: "lg:col-span-4",
     formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
   },
   {
@@ -52,20 +65,7 @@ const TALENT_ITEMS: {
     motif: `${SEASON4_MOTIF}/motif4.svg`,
     icon: "dance",
     variant: "light",
-    span: "lg:col-span-3",
-    formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
-    motifClassName: "-right-6 -bottom-6 w-36",
-  },
-  {
-    id: "tari-tradisional",
-    title: "Tari Tradisional",
-    badge: "Open Talent",
-    description:
-      "Tampilkan tarian terbaikmu dan meriahkan panggung expo.",
-    motif: `${SEASON4_MOTIF}/motif3.png`,
-    icon: "tradisional",
-    variant: "blue",
-    span: "lg:col-span-3",
+    span: "lg:col-span-4",
     formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
     motifClassName: "-right-6 -bottom-6 w-36",
   },
@@ -74,10 +74,10 @@ const TALENT_ITEMS: {
     title: "Stand Up Comedy",
     badge: "Open Talent",
     description:
-      "Siapkan materi, ambil mikrofon, dan beraksilah di panggung Growpath.",
+      "Siapkan materi, ambil mikrofon, dan beraksilah.",
     motif: `${SEASON4_MOTIF}/motif5.svg`,
     icon: "comedy",
-    variant: "light",
+    variant: "green",
     span: "lg:col-span-3",
     formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
     motifClassName: "-right-6 -bottom-6 w-36",
@@ -92,6 +92,7 @@ export function OpenTalentSection() {
           const isMaroon = item.variant === "maroon";
           const isBlue = item.variant === "blue";
           const isDark = isMaroon || isBlue;
+          const isComedy = item.id === "stand-up-comedy";
 
           const orderClass =
             item.id === "solo-vocal"
@@ -110,7 +111,9 @@ export function OpenTalentSection() {
                   ? "bg-gradient-to-br from-[#8d493a] to-[#6e3529] text-white shadow-lg hover:shadow-2xl"
                   : isBlue
                     ? "border-[#2b527d]/30 bg-gradient-to-br from-[#2b527d] to-[#1e3c5d] text-white"
-                    : "bg-[#fffdf8] text-[#30302f] hover:border-[#8d493a]/40"
+                    : item.variant === "green"
+                      ? "border-[#2f684a]/30 bg-gradient-to-br from-[#C5A12D] to-[#9A7A1C] text-white"
+                      : "bg-[#fffdf8] text-[#30302f] hover:border-[#8d493a]/40"
               }`}
             >
               <Image
@@ -130,7 +133,9 @@ export function OpenTalentSection() {
                     className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
                       isDark
                         ? "bg-white/20 text-white backdrop-blur-sm"
-                        : "bg-[#8d493a]/10 text-[#8d493a]"
+                        : isComedy
+                          ? "bg-black/20 text-white"
+                          : "bg-[#8d493a]/10 text-[#8d493a]"
                     }`}
                   >
                     {item.badge}
@@ -139,7 +144,9 @@ export function OpenTalentSection() {
                     className={`flex h-10 w-10 items-center justify-center rounded-xl ${
                       isDark
                         ? "bg-white/15 text-white backdrop-blur-sm"
-                        : "bg-[#8d493a]/10 text-[#8d493a]"
+                        : isComedy
+                          ? "bg-black/20 text-white"
+                          : "bg-[#8d493a]/10 text-[#8d493a]"
                     }`}
                   >
                     <TalentIcon type={item.icon} />
@@ -147,16 +154,24 @@ export function OpenTalentSection() {
                 </div>
 
                 <h3
-                  className={`mt-5 font-bold tracking-tight ${
-                    idx < 2 ? "text-2xl sm:text-3xl" : "text-xl"
-                  } ${isDark ? "text-white" : "text-[#30302f]"}`}
+                  className={`mt-5 text-xl font-bold tracking-tight ${
+                    isDark
+                      ? "text-white"
+                      : isComedy
+                        ? "text-white"
+                        : "text-[#30302f]"
+                  }`}
                 >
                   {item.title}
                 </h3>
                 <p
-                  className={`mt-2 leading-relaxed ${
-                    idx < 2 ? "max-w-md text-sm sm:text-base" : "text-xs sm:text-sm"
-                  } ${isDark ? "text-white/85" : "text-[#625b54]"}`}
+                  className={`mt-2 text-xs leading-relaxed sm:text-sm ${
+                    isDark
+                      ? "text-white/85"
+                      : isComedy
+                        ? "text-white"
+                        : "text-[#625b54]"
+                  }`}
                 >
                   {item.description}
                 </p>
@@ -167,7 +182,7 @@ export function OpenTalentSection() {
         })}
 
         {/* Card 6: CTA Card di dalam Bento Grid */}
-        <article className="order-4 group relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-gradient-to-br from-[#8d493a] to-[#6e3529] p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-7 lg:col-span-3">
+        <article className="order-4 group relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-gradient-to-br from-[#8d493a] to-[#6e3529] p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-7 lg:col-span-5">
           <Image
             src={`${SEASON4_MOTIF}/motif2.png`}
             width={200}

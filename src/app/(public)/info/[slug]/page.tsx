@@ -4,8 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/layout/container";
+import { DenahViewer } from "@/components/sections/denah-viewer";
+import { RundownTimeline } from "@/components/sections/rundown-timeline";
+import { SmoothImage } from "@/components/ui/smooth-image";
 import { getInfoPostBySlug, infoPosts } from "@/data/info";
-import { formatDate } from "@/lib/format-date";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -39,69 +41,56 @@ export default async function InfoDetailPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-[#fff9f0] text-[#30302f]">
       {/* Header banner */}
-      <section className="relative isolate overflow-hidden border-b border-[#e9dcc3] bg-[radial-gradient(ellipse_at_center,_#fffdf8_0%,_#fff5df_58%,_#f8e9c9_100%)] py-12 sm:py-16">
+      <section className="relative isolate overflow-hidden border-b border-[#e9dcc3] bg-[radial-gradient(ellipse_at_center,_#fffdf8_0%,_#fff5df_58%,_#f8e9c9_100%)] py-10 sm:py-14">
         <Image
           src="/images/2026/season4/motif/motif1.png"
           width={400}
           height={400}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 top-1/2 z-0 w-60 -translate-y-1/2 opacity-[0.14] animate-float-slow"
-        />
-        <Image
-          src="/images/2026/season4/motif/motif3.png"
-          width={400}
-          height={400}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 top-1/2 z-0 w-60 -translate-y-1/2 opacity-[0.12] animate-float-reverse"
+          className="pointer-events-none absolute -left-24 top-1/2 z-0 w-48 -translate-y-1/2 -rotate-12 opacity-[0.08] animate-float-slow sm:-left-16 sm:w-64"
         />
 
-        <Container className="relative z-10 max-w-4xl">
-          <Link
-            href="/info"
-            className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8d493a] transition-colors hover:text-[#2b4869] sm:text-sm"
-          >
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
-              <path
-                fillRule="evenodd"
-                d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z"
-                clipRule="evenodd"
+        <Container className="relative z-10 max-w-6xl">
+          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.55fr)] md:gap-12 lg:gap-16">
+            <div className="min-w-0">
+              <Link
+                href="/info"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-xs font-semibold tracking-wide text-[#8d493a] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b4869] sm:text-sm"
+              >
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
+                  <path
+                    fillRule="evenodd"
+                    d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                Kembali ke Informasi
+              </Link>
+
+              <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-[1.12] tracking-tight text-[#2b4869] sm:mt-6 sm:text-4xl lg:text-5xl">
+                {post.title}
+              </h1>
+
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#625b54] sm:mt-5 sm:text-lg">
+                {post.excerpt}
+              </p>
+            </div>
+
+            <figure className="relative mx-auto aspect-[4/3] w-full max-w-[30rem] overflow-hidden rounded-3xl bg-[#2b4869] md:max-w-none">
+              <SmoothImage
+                src={post.heroImage ?? "/images/2026/season4/dokumentasi/docum8.webp"}
+                fill
+                preload
+                sizes="(max-width: 768px) 100vw, 38vw"
+                alt={post.heroImageAlt ?? "Dokumentasi UTY Growpath Expo Season 4"}
+                shellClassName="absolute inset-0 h-full w-full"
+                className="object-cover"
               />
-            </svg>
-            Kembali ke Informasi
-          </Link>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#8a8580]">
-            {post.category && (
-              <span className="rounded-full bg-[#f7cb4d]/40 px-3.5 py-1 font-bold text-[#795f1c]">
-                {post.category}
-              </span>
-            )}
-            <span>•</span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            </figure>
           </div>
-
-          <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-[#2b4869] sm:text-3xl md:text-4xl">
-            {post.title}
-          </h1>
-
-          <p className="mt-4 text-base leading-relaxed text-[#625b54] sm:text-lg">
-            {post.excerpt}
-          </p>
         </Container>
       </section>
-
-      {/* Decorative Ribbon */}
-      <div className="relative z-20 h-2.5 w-full overflow-hidden bg-[#2b4869]">
-        <Image
-          src="/images/2026/season4/motif/line-batik - 1.svg"
-          alt=""
-          fill
-          aria-hidden="true"
-          className="object-cover opacity-90"
-        />
-      </div>
 
       {/* Article Content */}
       <section className="relative isolate py-12 sm:py-16">
@@ -116,12 +105,18 @@ export default async function InfoDetailPage({ params }: PageProps) {
         />
 
         <Container className="relative z-10 max-w-4xl">
-          <div className="rounded-3xl border border-[#eadbbd] bg-white p-8 shadow-[0_20px_45px_-24px_rgba(77,55,28,0.25)] sm:p-12">
-            <div className="space-y-6 text-justify text-base leading-8 text-[#544d47] sm:text-lg sm:leading-9">
+          <div className="rounded-3xl border border-[#eadbbd] bg-white p-6 shadow-[0_20px_45px_-24px_rgba(77,55,28,0.25)] sm:p-10">
+            {post.slug === "rundown-uty-growpath-expo" ? (
+              <RundownTimeline />
+            ) : post.slug === "layout-booth-denah-lokasi" ? (
+              <DenahViewer />
+            ) : (
+              <div className="space-y-6 text-left text-base leading-8 text-[#544d47] sm:text-lg sm:leading-9">
               {post.body.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
-            </div>
+              </div>
+            )}
 
             {post.link && (
               <div className="mt-10 rounded-2xl border border-[#e0b83e]/50 bg-gradient-to-r from-[#fff9f0] to-[#fff5df] p-6">

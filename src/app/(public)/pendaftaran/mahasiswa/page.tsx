@@ -79,7 +79,9 @@ export default function PendaftaranMahasiswaPage() {
             </p>
             <div data-reveal-item="up" className="mt-2 flex flex-wrap justify-center gap-3">
               <Link
-                href="/submission"
+                href="https://forms.gle/JmjuVNZPMTCeWDLV7"
+                target="_blank"
+                rel = "noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#e13b43] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c92e37]"
               >
                 Daftar sekarang
@@ -282,7 +284,9 @@ export default function PendaftaranMahasiswaPage() {
             </p>
             <div data-reveal-item="up" className="mt-8">
               <Link
-                href="/submission"
+                href="https://forms.gle/JmjuVNZPMTCeWDLV7"
+                target="_blank"
+                rel = "nonpener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#30302f] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f1f1e]"
               >
                 Daftar sekarang
