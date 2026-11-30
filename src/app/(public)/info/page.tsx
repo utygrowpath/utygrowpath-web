@@ -13,6 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default function InfoPage() {
+  const visibleInfoPosts = infoPosts.filter((post) =>
+    ["rundown-uty-growpath-expo", "layout-booth-denah-lokasi"].includes(post.slug),
+  );
+
   return (
     <div data-section-animations className="overflow-hidden bg-[#fff9f0] text-[#30302f]">
       <SectionAnimations />
@@ -77,7 +81,7 @@ export default function InfoPage() {
         />
 
         <Container className="relative z-10 max-w-5xl">
-          <InfoListView posts={infoPosts} />
+          <InfoListView posts={visibleInfoPosts} />
         </Container>
       </section>
     </div>

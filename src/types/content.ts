@@ -48,6 +48,9 @@ export type InfoPost = {
   body: string[];
   category?: string;
   image?: string;
+  imageAlt?: string;
+  heroImage?: string;
+  heroImageAlt?: string;
   link?: string;
 };
 

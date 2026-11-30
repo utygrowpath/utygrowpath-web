@@ -1,63 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 
 import { SmoothImage } from "@/components/ui/smooth-image";
 import type { InfoPost } from "@/types/content";
-import { formatDate } from "@/lib/format-date";
 
 interface InfoListViewProps {
   posts: InfoPost[];
 }
 
 export function InfoListView({ posts }: InfoListViewProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const itemsPerPage = 3;
-
-  const categories = ["Semua", ...Array.from(new Set(posts.map((p) => p.category).filter(Boolean) as string[]))];
-
-  const filteredPosts = selectedCategory === "Semua"
-    ? posts
-    : posts.filter((p) => p.category === selectedCategory);
-
-  const totalPages = Math.ceil(filteredPosts.length / itemsPerPage);
-  const paginatedPosts = filteredPosts.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
-
-  const handleCategoryChange = (cat: string) => {
-    setSelectedCategory(cat);
-    setCurrentPage(1);
-  };
-
   return (
     <div className="space-y-8">
-      {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-        {categories.map((category) => {
-          const isActive = selectedCategory === category;
-          return (
-            <button
-              key={category}
-              onClick={() => handleCategoryChange(category)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all sm:text-sm ${
-                isActive
-                  ? "bg-[#2b4869] text-white shadow-md shadow-[#2b4869]/20"
-                  : "border border-[#eadbbd] bg-white text-[#625b54] hover:border-[#2b4869]/40 hover:bg-[#fff9f0]"
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
-      </div>
-
       {/* Announcements List */}
       <div className="space-y-6">
-        {paginatedPosts.map((post) => (
+        {posts.map((post) => (
           <article
             key={post.slug}
             data-reveal-on-view
@@ -70,7 +27,7 @@ export function InfoListView({ posts }: InfoListViewProps) {
                    src={post.image || "/images/2026/season4/logo/gowpaths4.png"}
                    width={140}
                    height={140}
-                   alt="Logo emblem"
+                   alt={post.imageAlt ?? "Logo UTY Growpath Expo"}
                    shellClassName="block h-16 w-16 sm:h-20 sm:w-20"
                    className="h-16 w-16 object-contain transition-transform duration-500 ease-in-out group-hover:scale-105 sm:h-20 sm:w-20"
                  />
@@ -78,23 +35,14 @@ export function InfoListView({ posts }: InfoListViewProps) {
             </div>
 
             {/* Right Information Content */}
-            <div className="min-w-0 flex-1 space-y-3">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#8a8580]">
-                {post.category && (
-                  <span className="rounded-full bg-[#f7cb4d]/30 px-3 py-0.5 font-semibold text-[#795f1c]">
-                    {post.category}
-                  </span>
-                )}
-                <span>{formatDate(post.date)}</span>
-              </div>
-
+              <div className="min-w-0 flex-1 space-y-3">
               <h2 className="text-xl font-bold leading-snug tracking-tight text-[#2b4869] transition-colors group-hover:text-[#8d493a] sm:text-2xl">
                 <Link href={`/info/${post.slug}`}>
                   {post.title}
                 </Link>
               </h2>
 
-              <p className="line-clamp-3 text-justify text-sm leading-relaxed text-[#625b54] sm:text-base sm:leading-7">
+              <p className="line-clamp-3 text-left text-sm leading-relaxed text-[#625b54] sm:text-base sm:leading-7">
                 {post.excerpt}
               </p>
 
@@ -122,34 +70,12 @@ export function InfoListView({ posts }: InfoListViewProps) {
           </article>
         ))}
 
-        {filteredPosts.length === 0 && (
+        {posts.length === 0 && (
           <div className="rounded-2xl border border-dashed border-[#eadbbd] bg-white p-12 text-center text-[#625b54]">
-            <p className="text-base font-medium">Belum ada pengumuman untuk kategori ini.</p>
+            <p className="text-base font-medium">Belum ada informasi yang tersedia.</p>
           </div>
         )}
       </div>
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 pt-6">
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-            <button
-              key={page}
-              onClick={() => {
-                setCurrentPage(page);
-                window.scrollTo({ top: 400, behavior: "smooth" });
-              }}
-              className={`flex h-10 w-10 items-center justify-center rounded-lg text-sm font-bold transition-all ${
-                currentPage === page
-                  ? "bg-[#2b4869] text-white shadow-md shadow-[#2b4869]/30"
-                  : "border border-[#eadbbd] bg-white text-[#625b54] hover:bg-[#fff5df]"
-              }`}
-            >
-              {page}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
