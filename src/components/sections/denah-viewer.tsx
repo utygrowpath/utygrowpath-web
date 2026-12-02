@@ -85,18 +85,6 @@ export function DenahViewer() {
         </ul>
       </section>
 
-      <div className="flex flex-col gap-3 rounded-2xl bg-[#f8f1e4] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <p className="max-w-xl text-sm leading-relaxed text-[#30302f]">
-          Untuk melihat peta venue interaktif dan mencari lokasi booth, buka eksplorasi venue.
-        </p>
-        <Link
-          href="/eksplor-venue"
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#8d493a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#733a2e] active:bg-[#632f25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b4869]"
-        >
-          Buka eksplorasi venue
-        </Link>
-      </div>
-
       <dialog
         ref={dialogRef}
         aria-label="Denah UTY Growpath Expo diperbesar"
