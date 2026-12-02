@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   VENUE_MAP_HEIGHT,
@@ -138,6 +138,12 @@ function MapPin({
 
 export function VenueMapExplorer() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMapReady, setIsMapReady] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIsMapReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   // Transform states (mulai langsung dari overview 1x tanpa auto zoom-in)
   const [scale, setScale] = useState(1);
@@ -401,19 +407,23 @@ export function VenueMapExplorer() {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onWheel={onWheel}
-          className={`h-full w-full pt-12 ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+          className={`relative h-full w-full pt-12 ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
         >
+          <div
+            aria-hidden="true"
+            className={`smooth-image-shimmer pointer-events-none absolute inset-0 z-0 transition-opacity duration-700 motion-reduce:transition-none ${isMapReady ? "opacity-0" : "opacity-100"}`}
+          />
           <div
             style={{
               transform: `translate3d(${translate.x}px, ${translate.y}px, 0) scale(${scale})`,
               transformOrigin: "0 0",
               transition: isDragging ? "none" : "transform 260ms cubic-bezier(0.16, 1, 0.3, 1)",
             }}
-            className="flex h-full w-full items-center justify-center will-change-transform"
+            className="relative z-10 flex h-full w-full items-center justify-center will-change-transform"
           >
             <svg
               viewBox={`0 0 ${VENUE_MAP_WIDTH} ${VENUE_MAP_HEIGHT}`}
-              className="h-full w-full max-h-full max-w-full drop-shadow-lg"
+              className={`h-full w-full max-h-full max-w-full drop-shadow-lg transition-opacity duration-700 motion-reduce:transition-none ${isMapReady ? "opacity-100" : "opacity-0"}`}
               role="img"
               aria-label="Denah Interaktif UTY Growpath Expo Season 4"
             >
