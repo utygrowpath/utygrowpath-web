@@ -1,8 +1,11 @@
 export const PARTICIPANT_SESSION_KEY = "uty_growpath_participant_session";
 
+export type ParticipantGender = "laki-laki" | "perempuan";
+
 export type ParticipantSession = {
   name: string;
   status: "mahasiswa" | "umum";
+  gender: ParticipantGender;
 };
 
 export function readParticipantSession(): ParticipantSession | null {
@@ -18,9 +21,15 @@ export function readParticipantSession(): ParticipantSession | null {
       typeof session.name === "string" &&
       session.name.trim() &&
       "status" in session &&
-      (session.status === "mahasiswa" || session.status === "umum")
+      (session.status === "mahasiswa" || session.status === "umum") &&
+      "gender" in session &&
+      (session.gender === "laki-laki" || session.gender === "perempuan")
     ) {
-      return { name: session.name, status: session.status };
+      return {
+        name: session.name,
+        status: session.status,
+        gender: session.gender,
+      };
     }
   } catch {
     return null;

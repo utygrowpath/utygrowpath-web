@@ -3,16 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
+import { SmoothImage } from "@/components/ui/smooth-image";
 import {
   getParticipantSessionSnapshot,
   readParticipantSession,
   saveParticipantSession,
   subscribeToParticipantSession,
+  type ParticipantGender,
 } from "@/lib/participant-session";
 
 export default function PendaftaranPesertaPage() {
   const [namaLengkap, setNamaLengkap] = useState("");
-  const [status, setStatus] = useState<"mahasiswa" | "umum">("mahasiswa");
+  const [gender, setGender] = useState<ParticipantGender | "">("");
+  const [status, setStatus] = useState<"mahasiswa" | "umum" | "">("");
   const storedSession = useSyncExternalStore(
     subscribeToParticipantSession,
     getParticipantSessionSnapshot,
@@ -23,8 +26,8 @@ export default function PendaftaranPesertaPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!namaLengkap.trim()) return;
-    saveParticipantSession({ name: namaLengkap.trim(), status });
+    if (!namaLengkap.trim() || !gender || !status) return;
+    saveParticipantSession({ name: namaLengkap.trim(), status, gender });
     setNamaLengkap(namaLengkap.trim());
   };
 
@@ -52,12 +55,13 @@ export default function PendaftaranPesertaPage() {
         {/* Top Header Identity */}
         <div className="mb-5 flex flex-col items-center text-center">
           <div className="relative mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#e0b83e]/50 bg-white p-2 shadow-md shadow-[#e0b83e]/15">
-            <Image
+            <SmoothImage
               src="/images/2026/season4/logo/gowpaths4.png"
               width={120}
               height={120}
               alt="Logo UTY Growpath Expo"
-              className="h-12 w-12 object-contain"
+              shellClassName="block h-12 w-12"
+              className="h-full w-full object-contain"
               priority
             />
           </div>
@@ -112,55 +116,102 @@ export default function PendaftaranPesertaPage() {
                   </div>
                 </div>
 
-                {/* Field 2: Status Peserta (Segmented Cards) */}
-                <div>
-                  <label className="block text-xs font-bold tracking-wider uppercase text-[#6f5630]">
-                    Status Kehadiran
-                  </label>
+                <fieldset>
+                  <legend className="block text-xs font-bold tracking-wider uppercase text-[#6f5630]">
+                    Jenis Kelamin
+                  </legend>
                   <div className="mt-2 grid grid-cols-2 gap-3">
-                    {/* Kartu Mahasiswa */}
-                    <button
-                      type="button"
-                      onClick={() => setStatus("mahasiswa")}
-                      className={`relative flex flex-col items-center justify-center rounded-2xl border p-3.5 text-center transition-all ${
-                        status === "mahasiswa"
-                          ? "border-[#d98a1c] bg-[#fff9f0] text-[#2b4869] shadow-sm ring-2 ring-[#d98a1c]/30 hover:bg-[#fff6e6]"
-                          : "border-[#eadbbd] bg-white text-[#625b54] hover:border-[#d98a1c]/40 hover:bg-[#fffbf5]"
-                      }`}
-                    >
-                      <span className="text-2xl">🎓</span>
-                      <span className="mt-1.5 text-sm font-bold leading-tight">
-                        Mahasiswa
-                      </span>
-                      {status === "mahasiswa" && (
-                        <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#d98a1c] text-[10px] font-bold text-white shadow-xs">
-                          ✓
-                        </span>
-                      )}
-                    </button>
+                    {([
+                      ["laki-laki", "Laki-laki"],
+                      ["perempuan", "Perempuan"],
+                    ] as const).map(([value, label]) => {
+                      const isSelected = gender === value;
+                      const inputId = `gender-${value}`;
 
-                    {/* Kartu Umum */}
-                    <button
-                      type="button"
-                      onClick={() => setStatus("umum")}
-                      className={`relative flex flex-col items-center justify-center rounded-2xl border p-3.5 text-center transition-all ${
-                        status === "umum"
-                          ? "border-[#d98a1c] bg-[#fff9f0] text-[#2b4869] shadow-sm ring-2 ring-[#d98a1c]/30 hover:bg-[#fff6e6]"
-                          : "border-[#eadbbd] bg-white text-[#625b54] hover:border-[#d98a1c]/40 hover:bg-[#fffbf5]"
-                      }`}
-                    >
-                      <span className="text-2xl">👥</span>
-                      <span className="mt-1.5 text-sm font-bold leading-tight">
-                        Umum
-                      </span>
-                      {status === "umum" && (
-                        <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#d98a1c] text-[10px] font-bold text-white shadow-xs">
-                          ✓
-                        </span>
-                      )}
-                    </button>
+                      return (
+                        <label key={value} htmlFor={inputId} className="cursor-pointer">
+                          <input
+                            id={inputId}
+                            type="radio"
+                            name="gender"
+                            value={value}
+                            required
+                            checked={isSelected}
+                            onChange={() => setGender(value)}
+                            className="peer sr-only"
+                          />
+                          <span
+                            className={`relative flex min-h-12 items-center justify-center rounded-xl border px-3 py-3 text-center text-sm font-semibold transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#d98a1c] ${
+                              isSelected
+                                ? "border-[#d98a1c] bg-[#fff9f0] pr-8 text-[#2b4869] shadow-sm ring-2 ring-[#d98a1c]/30 hover:bg-[#fff6e6] active:bg-[#f8e9c9]"
+                                : "border-[#eadbbd] bg-white text-[#625b54] hover:border-[#d98a1c]/50 hover:bg-[#fffbf5] active:bg-[#fff6e6]"
+                            }`}
+                          >
+                            {label}
+                            {isSelected && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute right-3 flex h-4 w-4 items-center justify-center rounded-full bg-[#d98a1c] text-[10px] text-white"
+                              >
+                                ✓
+                              </span>
+                            )}
+                          </span>
+                        </label>
+                      );
+                    })}
                   </div>
-                </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend className="block text-xs font-bold tracking-wider uppercase text-[#6f5630]">
+                    Status Kehadiran
+                  </legend>
+                  <div className="mt-2 grid grid-cols-2 gap-3">
+                    {([
+                      ["mahasiswa", "Mahasiswa", "🎓"],
+                      ["umum", "Umum", "👥"],
+                    ] as const).map(([value, label, icon]) => {
+                      const isSelected = status === value;
+                      const inputId = `status-${value}`;
+
+                      return (
+                        <label key={value} htmlFor={inputId} className="cursor-pointer">
+                          <input
+                            id={inputId}
+                            type="radio"
+                            name="status"
+                            value={value}
+                            required
+                            checked={isSelected}
+                            onChange={() => setStatus(value)}
+                            className="peer sr-only"
+                          />
+                          <span
+                            className={`relative flex min-h-[76px] flex-col items-center justify-center rounded-2xl border p-3.5 text-center transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#d98a1c] ${
+                              isSelected
+                                ? "border-[#d98a1c] bg-[#fff9f0] text-[#2b4869] shadow-sm ring-2 ring-[#d98a1c]/30 hover:bg-[#fff6e6] active:bg-[#f8e9c9]"
+                                : "border-[#eadbbd] bg-white text-[#625b54] hover:border-[#d98a1c]/40 hover:bg-[#fffbf5] active:bg-[#fff6e6]"
+                            }`}
+                          >
+                            <span aria-hidden="true" className="text-2xl">{icon}</span>
+                            <span className="mt-1.5 text-sm font-bold leading-tight">
+                              {label}
+                            </span>
+                            {isSelected && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#d98a1c] text-[10px] font-bold text-white"
+                              >
+                                ✓
+                              </span>
+                            )}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
 
                 {/* Perforated Divider (Efek Tiket Robek) */}
                 <div className="relative my-4 flex items-center justify-center">
