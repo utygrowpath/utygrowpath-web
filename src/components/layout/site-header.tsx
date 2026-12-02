@@ -30,7 +30,6 @@ export function SiteHeader() {
           <span className="min-w-0">
             <span className="flex items-center gap-2">
               <span className="block truncate text-[17px] leading-tight font-semibold tracking-[-0.035em] text-[#30302f] sm:text-[19px]">UTY Growpath Expo</span>
-              <span className="rounded-full bg-[#f7cb4d]/35 px-2 py-0.5 text-[10px] font-medium text-[#795f1c]">Season 4</span>
             </span>
             <span className="mt-1 block truncate text-[12px] leading-tight font-normal tracking-[0.02em] text-[#77716a] sm:text-[13px]">Vistara Navakarya</span>
           </span>

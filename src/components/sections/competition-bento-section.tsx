@@ -26,7 +26,7 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
       {/* Bento Layout Grid (Internal Only) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {/* Card 1: Pitching */}
-        <article className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-gradient-to-br from-[#8d493a] to-[#6e3529] p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-7">
+        <article data-reveal-item="up" className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-gradient-to-br from-[#8d493a] to-[#6e3529] p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-7">
           <Image
             src={pitching.motif}
             width={180}
@@ -56,7 +56,7 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
         </article>
 
         {/* Card 4: Best Tenant - Hero Internal (span 4 cols on lg) */}
-        <article className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl border border-[#2b527d]/30 bg-gradient-to-br from-[#2b527d] to-[#1e3c5d] p-6 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7">
+        <article data-reveal-item="up" className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl border border-[#2b527d]/30 bg-gradient-to-br from-[#2b527d] to-[#1e3c5d] p-6 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7">
           <Image
             src={tenant.motif}
             width={180}
@@ -86,7 +86,7 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
         </article>
 
         {/* Card 5: Poster (span 4 cols on lg) */}
-        <article className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-[#fffdf8] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#2b527d]/40 hover:shadow-xl sm:p-7">
+        <article data-reveal-item="up" className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-[#fffdf8] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#2b527d]/40 hover:shadow-xl sm:p-7">
           <Image
             src={poster.motif}
             width={180}

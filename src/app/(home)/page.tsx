@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
@@ -18,7 +18,7 @@ const youtubeVideoId = "";
 
 export const metadata: Metadata = {
   title: "Home",
-  description: "UTY Growpath Expo Season 4 — Where Ideas Take Shape.",
+  description: "UTY Growpath Expo Season 4 â€” Where Ideas Take Shape.",
 };
 
 const eventCards = [
@@ -104,7 +104,7 @@ const competitionsData: CompetitionItem[] = [
 
 export default function HomePage() {
   return (
-    <div data-section-animations className={`${poppins.className} overflow-hidden bg-[#fff9f0] text-[#30302f]`}>
+    <div data-section-animations data-animation-profile="vistara" className={`${poppins.className} overflow-hidden bg-[#fff9f0] text-[#30302f]`}>
       <SectionAnimationsGsap />
       <section className="relative bg-[#fff9f0]">
         <div
@@ -113,32 +113,24 @@ export default function HomePage() {
           style={{ backgroundImage: `url('${season4}/motif/motif2.png')`, backgroundSize: "150px" }}
         />
         <Container data-reveal-stagger className="relative grid min-h-[590px] items-center gap-8 py-16 pb-24 md:grid-cols-2 md:py-20 md:pb-28">
-          <div data-reveal-item="left" className="max-w-xl">
-            <div className="mb-7 flex items-center gap-4">
+          <div data-reveal-item="left" className="order-last max-w-xl text-center md:order-none md:text-left">
+            <div className="mb-7 flex items-center justify-center gap-4 md:justify-start">
               <Image src={`${season4}/logo/logointernal.png`} width={240} height={60} alt="Identitas Universitas Teknologi Yogyakarta" className="h-10 w-auto object-contain" priority />
             </div>
-            <Image
-              src={`${season4}/logo/gowpaths4.png`}
-              width={410}
-              height={500}
-              alt="Logo UTY Growpath Expo Season 4"
-              priority
-              className="mb-5 h-16 w-auto object-contain md:hidden"
-            />
             <h1 className="text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl">Vistara <span className="text-[#e13b43]">Navakarya</span></h1>
-            <p className="mt-6 max-w-lg text-lg leading-8 text-[#59534d]">
+            <p className="mx-auto mt-6 max-w-lg text-lg leading-8 text-[#59534d] md:mx-0">
               Where Ideas Take Shape. Ruang bertemunya ide, kreativitas, dan kolaborasi untuk menumbuhkan karya baru.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
               <Link href="/info" className="inline-flex items-center justify-center rounded-md bg-[#e13b43] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c92e37]">Jelajahi acara</Link>
               <Link href="/tentang-kami" className="inline-flex items-center justify-center rounded-md border border-[#30302f]/20 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white">Tentang Growpath</Link>
             </div>
           </div>
-          <div data-reveal-item="right" className="relative mx-auto hidden w-full max-w-[470px] items-center justify-center py-8 md:flex">
-            <Image src={`${season4}/motif/motif1.png`} width={500} height={500} alt="" className="absolute left-0 top-4 w-24 opacity-70 animate-float-slow sm:w-32" />
-            <div className="relative flex min-h-[390px] w-[90%] items-center justify-center rounded-[48%] bg-[#f6ebd5] sm:min-h-[450px]">
-              <Image src={`${season4}/logo/gowpaths4.png`} width={410} height={500} alt="Logo UTY Growpath Expo Season 4" priority className="relative z-10 w-[62%]" />
-              <Image src={`${season4}/motif/motif3.png`} width={100} height={100} alt="" className="absolute bottom-8 right-4 w-16 animate-float-reverse sm:w-20" />
+          <div data-reveal-item="right" className="relative order-first mx-auto flex h-[270px] w-full max-w-[360px] items-center justify-center md:order-none md:h-auto md:max-w-[470px] md:py-8">
+            <Image src={`${season4}/motif/motif1.png`} width={500} height={500} alt="" className="absolute -rotate-5 left-6 top-2 w-20 opacity-70 animate-float-slow sm:left-0 sm:top-4 sm:w-24 md:w-32" />
+            <div className="relative flex h-[230px] w-[72%] max-w-[300px] items-center justify-center rounded-[48%] bg-[#f6ebd5] sm:h-[260px] md:h-auto md:min-h-[390px] md:w-[90%] md:max-w-none lg:min-h-[450px]">
+              <Image src={`${season4}/logo/gowpaths4.png`} width={410} height={500} alt="Logo UTY Growpath Expo Season 4" priority className="animate-home-logo-sway relative z-10 w-[62%]" />
+              <Image src={`${season4}/motif/motif3.png`} width={100} height={100} alt="" className="absolute rotate-5 bottom-4 -right-2 w-12 animate-float-reverse sm:bottom-6 sm:right-2 sm:w-14 md:bottom-8 md:right-4 md:w-16 lg:w-20" />
             </div>
           </div>
         </Container>
@@ -265,13 +257,13 @@ export default function HomePage() {
 
       <section className="relative isolate overflow-hidden bg-[#f8e9c9] py-12 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]" style={{ backgroundImage: `url('${season4}/motif/motif2.png')`, backgroundSize: "150px" }} />
-        <Container data-reveal-stagger>
-          <div data-reveal-item="up" className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
-            <p className="mb-2 text-sm font-semibold text-[#8d493a]">Ekspresikan bakatmu di panggung</p>
-            <h2 className="text-3xl font-bold text-[#30302f] sm:text-4xl">Open Talent Expo</h2>
+        <Container data-reveal-stagger data-sequence="classic">
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p data-reveal-item="up" className="mb-2 text-sm font-semibold text-[#8d493a]">Ekspresikan bakatmu di panggung</p>
+            <h2 data-reveal-item="up" className="text-3xl font-bold text-[#30302f] sm:text-4xl">Open Talent Expo</h2>
           </div>
 
-          <div data-reveal-item="up">
+          <div>
             <OpenTalentSection />
           </div>
         </Container>
@@ -279,13 +271,13 @@ export default function HomePage() {
 
       <section className="relative isolate overflow-hidden bg-[#e0b83e] py-12 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]" style={{ backgroundImage: `url('${season4}/motif/motif2.png')`, backgroundSize: "180px" }} />
-        <Container data-reveal-stagger>
-          <div data-reveal-item="up" className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
-            <p className="mb-2 text-sm font-semibold text-[#8d493a]">Tunjukkan bakat dan karyamu</p>
-            <h2 className="text-3xl font-bold text-[#30302f] sm:text-4xl">Lomba Season 4</h2>
+        <Container data-reveal-stagger data-sequence="classic">
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p data-reveal-item="up" className="mb-2 text-sm font-semibold text-[#8d493a]">Tunjukkan bakat dan karyamu</p>
+            <h2 data-reveal-item="up" className="text-3xl font-bold text-[#30302f] sm:text-4xl">Lomba Season 4</h2>
           </div>
 
-          <div data-reveal-item="up">
+          <div>
             <CompetitionBentoSection items={competitionsData} />
           </div>
         </Container>

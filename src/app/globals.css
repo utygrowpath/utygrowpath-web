@@ -15,8 +15,20 @@
 html {
   background-color: #fff9f0;
   overscroll-behavior-y: none;
-  scrollbar-width: none;
   overflow-anchor: none;
+}
+
+*,
+*::before,
+*::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 html::-webkit-scrollbar {
@@ -96,12 +108,58 @@ html.splash-active::before {
   }
 }
 
+@keyframes home-logo-sway {
+  0%,
+  20%,
+  40%,
+  60%,
+  80%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  30%,
+  35% {
+    transform: rotate(1deg);
+  }
+
+  70%,
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+
+.animate-home-logo-sway {
+  transform-origin: center;
+  animation: home-logo-sway 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-home-logo-sway {
+    animation: none;
+  }
+}
+
 body {
   background-color: #fff9f0;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  
   overscroll-behavior-y: none;
   overflow-anchor: none;
+}
+
+*,
+*::before,
+*::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Section hanya fade agar background full-width tidak bergeser. */
@@ -482,4 +540,132 @@ body {
   );
   background-size: 200% 100%;
   animation: shimmerWave 1.8s ease-in-out infinite;
+}
+
+@keyframes hero-stage-3d {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateX(4deg) rotateY(-8deg) translateY(0px);
+  }
+  25% {
+    transform: perspective(1000px) rotateX(-3deg) rotateY(8deg) translateY(-6px);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-4deg) rotateY(10deg) translateY(0px);
+  }
+  75% {
+    transform: perspective(1000px) rotateX(3deg) rotateY(-8deg) translateY(6px);
+  }
+}
+
+@keyframes hero-motif-orbit-a {
+  0% {
+    transform: translate(-115px, -95px) scale(1.1);
+    z-index: 20;
+    opacity: 0.92;
+  }
+  25% {
+    transform: translate(115px, -45px) scale(0.85);
+    z-index: 0;
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(120px, 95px) scale(0.68);
+    z-index: 0;
+    opacity: 0.45;
+  }
+  75% {
+    transform: translate(-115px, 45px) scale(0.95);
+    z-index: 20;
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-115px, -95px) scale(1.1);
+    z-index: 20;
+    opacity: 0.92;
+  }
+}
+
+@keyframes hero-motif-orbit-b {
+  0% {
+    transform: translate(115px, 90px) scale(0.68);
+    z-index: 0;
+    opacity: 0.45;
+  }
+  25% {
+    transform: translate(-110px, 50px) scale(0.95);
+    z-index: 20;
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-115px, -90px) scale(1.12);
+    z-index: 20;
+    opacity: 0.95;
+  }
+  75% {
+    transform: translate(110px, -50px) scale(0.82);
+    z-index: 0;
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(115px, 90px) scale(0.68);
+    z-index: 0;
+    opacity: 0.45;
+  }
+}
+
+.animate-hero-stage-3d {
+  animation: hero-stage-3d 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-hero-motif-a {
+  animation: hero-motif-orbit-a 12s ease-in-out infinite;
+}
+
+.animate-hero-motif-b {
+  animation: hero-motif-orbit-b 12s ease-in-out infinite;
+}
+
+@keyframes hero-logo-flip-3d {
+  from {
+    transform: perspective(900px) translateZ(60px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(900px) translateZ(60px) rotateY(360deg);
+  }
+}
+
+@keyframes hero-halo-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+.animate-hero-orbit {
+  animation: hero-orbit-spin 18s linear infinite;
+}
+
+.animate-hero-orbit-counter {
+  animation: hero-orbit-counter 18s linear infinite;
+}
+
+.animate-hero-logo-flip {
+  animation: hero-logo-flip-3d 4.8s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.hero-logo-backface {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.animate-hero-halo {
+  animation: hero-halo-pulse 3.6s ease-in-out infinite;
 }
