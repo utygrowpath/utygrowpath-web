@@ -159,25 +159,25 @@ export function EventCardsCarousel({ items }: EventCardsCarouselProps) {
           {extendedItems.map((event, idx) => (
             <article
               key={idx}
-              className="group relative flex shrink-0 w-[var(--card-width)] flex-col justify-end overflow-hidden rounded-2xl bg-white text-left text-[#30302f] shadow-lg aspect-[4/5] sm:aspect-[3/4]"
+              className="event-card group relative flex shrink-0 w-[var(--card-width)] flex-col justify-end overflow-hidden rounded-2xl bg-white text-left text-[#30302f] shadow-lg aspect-[4/5] sm:aspect-[3/4]"
             >
               <SmoothImage
                 src={event.image}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 alt={event.alt}
-                shellClassName="absolute inset-0"
+                shellClassName="event-card-image absolute inset-0"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-white via-white/85 via-40% to-transparent to-75%"
+                className="event-card-overlay absolute inset-0 bg-gradient-to-t from-white via-white/85 via-40% to-transparent to-75%"
               />
-              <div className="relative z-10 p-5 sm:p-6 text-left">
+              <div className="event-card-content relative z-10 p-5 sm:p-6 text-left">
                 <h3 className="text-xl font-bold text-[#2b4869]">
                   {event.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#544d47]">
+                <p className="event-card-description mt-2 text-sm leading-relaxed text-[#544d47]">
                   {event.description}
                 </p>
               </div>
