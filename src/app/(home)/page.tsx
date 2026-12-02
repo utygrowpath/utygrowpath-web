@@ -104,7 +104,7 @@ const competitionsData: CompetitionItem[] = [
 
 export default function HomePage() {
   return (
-    <div data-section-animations className={`${poppins.className} overflow-hidden bg-[#fff9f0] text-[#30302f]`}>
+    <div data-section-animations data-animation-profile="vistara" className={`${poppins.className} overflow-hidden bg-[#fff9f0] text-[#30302f]`}>
       <SectionAnimationsGsap />
       <section className="relative bg-[#fff9f0]">
         <div
@@ -265,13 +265,13 @@ export default function HomePage() {
 
       <section className="relative isolate overflow-hidden bg-[#f8e9c9] py-12 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]" style={{ backgroundImage: `url('${season4}/motif/motif2.png')`, backgroundSize: "150px" }} />
-        <Container data-reveal-stagger>
-          <div data-reveal-item="up" className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
-            <p className="mb-2 text-sm font-semibold text-[#8d493a]">Ekspresikan bakatmu di panggung</p>
-            <h2 className="text-3xl font-bold text-[#30302f] sm:text-4xl">Open Talent Expo</h2>
+        <Container data-reveal-stagger data-sequence="classic">
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p data-reveal-item="up" className="mb-2 text-sm font-semibold text-[#8d493a]">Ekspresikan bakatmu di panggung</p>
+            <h2 data-reveal-item="up" className="text-3xl font-bold text-[#30302f] sm:text-4xl">Open Talent Expo</h2>
           </div>
 
-          <div data-reveal-item="up">
+          <div>
             <OpenTalentSection />
           </div>
         </Container>
@@ -279,13 +279,13 @@ export default function HomePage() {
 
       <section className="relative isolate overflow-hidden bg-[#e0b83e] py-12 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]" style={{ backgroundImage: `url('${season4}/motif/motif2.png')`, backgroundSize: "180px" }} />
-        <Container data-reveal-stagger>
-          <div data-reveal-item="up" className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
-            <p className="mb-2 text-sm font-semibold text-[#8d493a]">Tunjukkan bakat dan karyamu</p>
-            <h2 className="text-3xl font-bold text-[#30302f] sm:text-4xl">Lomba Season 4</h2>
+        <Container data-reveal-stagger data-sequence="classic">
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p data-reveal-item="up" className="mb-2 text-sm font-semibold text-[#8d493a]">Tunjukkan bakat dan karyamu</p>
+            <h2 data-reveal-item="up" className="text-3xl font-bold text-[#30302f] sm:text-4xl">Lomba Season 4</h2>
           </div>
 
-          <div data-reveal-item="up">
+          <div>
             <CompetitionBentoSection items={competitionsData} />
           </div>
         </Container>

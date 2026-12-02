@@ -19,6 +19,18 @@ const TALENT_ITEMS: {
   motifClassName?: string;
 }[] = [
   {
+    id: "solo-vocal",
+    title: "Solo Vocal",
+    badge: "Open Talent",
+    description:
+      "Tunjukkan skill bernyanyimu di atas panggung dan menangkan hadiahnya.",
+    motif: `${SEASON4_MOTIF}/motif3.png`,
+    icon: "vocal",
+    variant: "light",
+    span: "lg:col-span-4",
+    formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
+  },
+  {
     id: "band",
     title: "Band",
     badge: "Open Talent",
@@ -43,18 +55,6 @@ const TALENT_ITEMS: {
     span: "lg:col-span-3",
     formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
     motifClassName: "-right-6 -top-6 w-30",
-  },
-  {
-    id: "solo-vocal",
-    title: "Solo Vocal",
-    badge: "Open Talent",
-    description:
-      "Tunjukkan skill bernyanyimu di atas panggung dan menangkan hadiahnya.",
-    motif: `${SEASON4_MOTIF}/motif3.png`,
-    icon: "vocal",
-    variant: "light",
-    span: "lg:col-span-4",
-    formUrl: "https://forms.gle/NET5W8WLNbtaYgjY6",
   },
   {
     id: "modern-dance",
@@ -95,15 +95,20 @@ export function OpenTalentSection() {
           const isComedy = item.id === "stand-up-comedy";
 
           const orderClass =
-            item.id === "solo-vocal"
-              ? "order-1 lg:order-2"
-              : item.id === "band"
-                ? "order-2 lg:order-1"
-                : "order-3";
+            item.id === "band"
+              ? "lg:order-1"
+              : item.id === "tari-tradisional"
+                ? "lg:order-2"
+                : item.id === "solo-vocal"
+                  ? "lg:order-3"
+                  : item.id === "modern-dance"
+                    ? "lg:order-4"
+                    : "lg:order-5";
 
           return (
             <article
               key={item.id}
+              data-reveal-item="up"
               className={`group relative flex ${orderClass} ${
                 idx < 2 ? "min-h-[210px]" : "min-h-[190px]"
               } flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${item.span} ${
@@ -182,7 +187,7 @@ export function OpenTalentSection() {
         })}
 
         {/* Card 6: CTA Card di dalam Bento Grid */}
-        <article className="order-4 group relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-gradient-to-br from-[#8d493a] to-[#6e3529] p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-7 lg:col-span-5">
+        <article data-reveal-item="up" className="order-4 group relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-3xl border border-[#d4ad54]/30 bg-gradient-to-br from-[#8d493a] to-[#6e3529] p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-7 lg:col-span-5">
           <Image
             src={`${SEASON4_MOTIF}/motif2.png`}
             width={200}

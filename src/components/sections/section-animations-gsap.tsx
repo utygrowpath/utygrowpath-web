@@ -46,6 +46,22 @@ export function SectionAnimationsGsap() {
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const isVistaraFlow = root.dataset.animationProfile === "vistara";
+    const offsets = isVistaraFlow
+      ? {
+          up: { x: 0, y: 18 },
+          left: { x: -24, y: 0 },
+          right: { x: 24, y: 0 },
+          zoom: { x: 0, y: 0 },
+        }
+      : OFFSETS;
+    const revealDuration = isVistaraFlow ? 0.72 : 0.65;
+
+    function revealScale(variant: Variant) {
+      if (variant !== "zoom") return 1;
+      return isVistaraFlow ? 0.985 : 0.96;
+    }
+
     const observers: IntersectionObserver[] = [];
 
     /**
@@ -56,14 +72,18 @@ export function SectionAnimationsGsap() {
      * bisa membuat ukuran itu meleset sehingga tween tidak pernah main dan
      * elemen tertinggal di state awal (opacity 0) sampai halaman di-refresh.
      */
-    function playWhenVisible(trigger: Element, tween: gsap.core.Tween) {
+    function playWhenVisible(
+      trigger: Element,
+      tween: gsap.core.Animation,
+      rootMargin = "0px 0px -15% 0px",
+    ) {
       const observer = new IntersectionObserver(
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
           observer.disconnect();
           tween.play();
         },
-        { rootMargin: "0px 0px -15% 0px" },
+        { rootMargin },
       );
       observer.observe(trigger);
       observers.push(observer);
@@ -82,11 +102,11 @@ export function SectionAnimationsGsap() {
           gsap.from(item, {
             paused: true,
             opacity: 0,
-            duration: 0.65,
+            duration: revealDuration,
             ease: "power3.out",
-            x: OFFSETS[variant].x,
-            y: OFFSETS[variant].y,
-            scale: variant === "zoom" ? 0.96 : 1,
+            x: offsets[variant].x,
+            y: offsets[variant].y,
+            scale: revealScale(variant),
             clearProps: "opacity,transform",
           }),
         );
@@ -114,12 +134,12 @@ export function SectionAnimationsGsap() {
           gsap.from(items, {
             paused: true,
             opacity: 0,
-            duration: 0.65,
+            duration: revealDuration,
             ease: "power3.out",
-            stagger: 0.09,
-            x: (_, el) => OFFSETS[variantOf(el)].x,
-            y: (_, el) => OFFSETS[variantOf(el)].y,
-            scale: (_, el) => (variantOf(el) === "zoom" ? 0.96 : 1),
+            stagger: isVistaraFlow ? 0.1 : 0.09,
+            x: (_, el) => offsets[variantOf(el)].x,
+            y: (_, el) => offsets[variantOf(el)].y,
+            scale: (_, el) => revealScale(variantOf(el)),
             // Tanpa ini, `revert()` saat route dilepas bisa meninggalkan
             // inline `opacity: 0` yang tidak pernah dikembalikan.
             clearProps: "opacity,transform",
@@ -128,6 +148,7 @@ export function SectionAnimationsGsap() {
       });
 
       sequenceGroups.forEach((group) => {
+        const sequenceType = group.dataset.sequence;
         const items = [
           ...group.querySelectorAll<HTMLElement>(
             "[data-reveal-item]:not([data-reveal-on-enter])",
@@ -135,22 +156,65 @@ export function SectionAnimationsGsap() {
         ];
         if (!items.length) return;
 
+        if (sequenceType === "classic") {
+          items.sort(
+            (first, second) =>
+              Number.parseInt(getComputedStyle(first).order, 10) -
+              Number.parseInt(getComputedStyle(second).order, 10),
+          );
+        }
+
         // "rise" untuk baris melebar penuh: menskala baris selebar kolom
         // terbaca sebagai zoom, bukan sebagai langkah yang datang berurutan.
-        const rise = group.dataset.sequence === "rise";
+        const rise = sequenceType === "rise";
+        const classicSequence = sequenceType === "classic";
+        const useVistaraSequence = isVistaraFlow && !classicSequence;
+
+        if (classicSequence && group.closest("section")?.querySelector(".grid")) {
+          const headingItems = items.filter((item) => !item.matches("article"));
+          const cardItems = items.filter((item) => item.matches("article"));
+          const timeline = gsap.timeline({ paused: true });
+
+          timeline.from(headingItems, {
+            opacity: 0,
+            y: 18,
+            duration: 0.7,
+            ease: "power3.out",
+            stagger: 0.08,
+            clearProps: "opacity,transform",
+          });
+
+          timeline.from(
+            cardItems,
+            {
+              opacity: 0,
+              y: 26,
+              scale: 0.94,
+              duration: 0.7,
+              ease: "back.out(1.7)",
+              stagger: 0.13,
+              clearProps: "opacity,transform",
+            },
+            headingItems.length > 1 ? 0.08 : 0,
+          );
+
+          playWhenVisible(group, timeline, "0px");
+          return;
+        }
 
         playWhenVisible(
           group,
           gsap.from(items, {
             paused: true,
             opacity: 0,
-            y: 26,
-            scale: rise ? 1 : 0.94,
-            duration: 0.7,
-            ease: "back.out(1.7)",
-            stagger: 0.13,
+            y: useVistaraSequence ? 20 : 26,
+            scale: rise || useVistaraSequence ? 1 : 0.94,
+            duration: useVistaraSequence ? 0.72 : 0.7,
+            ease: useVistaraSequence ? "power3.out" : "back.out(1.7)",
+            stagger: classicSequence ? 0.08 : useVistaraSequence ? 0.1 : 0.13,
             clearProps: "opacity,transform",
           }),
+          classicSequence ? "0px" : undefined,
         );
       });
 
