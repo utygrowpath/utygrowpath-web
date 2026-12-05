@@ -1,0 +1,29 @@
+# Database Postgres untuk pengembangan lokal.
+#
+#   docker compose up -d     # nyalakan
+#   docker compose down      # matikan (data tetap tersimpan di volume)
+#   docker compose down -v   # matikan + HAPUS semua data
+#
+# Sesuaikan DATABASE_URL di .env.local dengan port di bawah ini.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: uty-growpath-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: uty
+      POSTGRES_DB: utygrowpath
+    # 55432 supaya tidak bentrok dengan instalasi Postgres lain di mesin
+    ports:
+      - "55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d utygrowpath"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
