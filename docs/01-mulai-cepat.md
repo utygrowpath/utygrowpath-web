@@ -48,6 +48,29 @@ Buka <http://localhost:3000>.
 
 ---
 
+## Database (Docker)
+
+Form check-in `/peserta` menyimpan data ke Postgres. Untuk pengembangan lokal,
+jalankan database lewat Docker Compose (prasyarat: Docker Desktop terpasang):
+
+```bash
+docker compose up -d          # nyalakan database
+cp .env.example .env.local    # berisi DATABASE_URL yang cocok dengan compose
+```
+
+Buat tabelnya sekali lewat migrasi (drizzle-kit membaca `.env`, Next membaca
+`.env.local`):
+
+```bash
+cp .env.local .env
+npx drizzle-kit migrate
+```
+
+Lalu `npm run dev` seperti biasa. Matikan database dengan `docker compose down`
+— data tetap tersimpan di volume; tambah `-v` kalau ingin menghapusnya juga.
+
+---
+
 ## Perintah harian
 
 ```bash
