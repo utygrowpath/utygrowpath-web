@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "peserta_name_ci_unique" ON "peserta" USING btree (lower("name"));

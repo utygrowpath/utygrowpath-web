@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796471994016,
+      "tag": "0000_create-peserta-table",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796473779201,
+      "tag": "0001_peserta-name-unique",
+      "breakpoints": true
+    }
+  ]
+}

@@ -16,6 +16,8 @@ export default function PendaftaranPesertaPage() {
   const [namaLengkap, setNamaLengkap] = useState("");
   const [gender, setGender] = useState<ParticipantGender | "">("");
   const [status, setStatus] = useState<"mahasiswa" | "umum" | "">("");
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const storedSession = useSyncExternalStore(
     subscribeToParticipantSession,
     getParticipantSessionSnapshot,
@@ -24,11 +26,35 @@ export default function PendaftaranPesertaPage() {
   const savedSession = storedSession ? readParticipantSession() : null;
   const isSubmitted = savedSession !== null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!namaLengkap.trim() || !gender || !status) return;
-    saveParticipantSession({ name: namaLengkap.trim(), status, gender });
-    setNamaLengkap(namaLengkap.trim());
+
+    setPending(true);
+    setError(null);
+    try {
+      const website = new FormData(e.currentTarget).get("website") ?? "";
+      const res = await fetch("/api/peserta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: namaLengkap.trim(),
+          gender,
+          status,
+          website: String(website),
+        }),
+      });
+      const body = (await res.json()) as { ok?: boolean; message?: string };
+      if (!res.ok || !body.ok) {
+        setError(body.message ?? "Gagal menyimpan data. Coba lagi.");
+        return;
+      }
+      saveParticipantSession({ name: namaLengkap.trim(), status, gender });
+    } catch {
+      setError("Tidak dapat terhubung ke server. Periksa koneksi Anda.");
+    } finally {
+      setPending(false);
+    }
   };
 
   return (
@@ -104,6 +130,7 @@ export default function PendaftaranPesertaPage() {
                     </span>
                     <input
                       id="nama"
+                      name="name"
                       type="text"
                       required
                       autoComplete="name"
@@ -220,12 +247,32 @@ export default function PendaftaranPesertaPage() {
                   <div className="absolute -right-10 h-6 w-6 rounded-full bg-[#fff9f0] border-l border-[#eadbbd]" />
                 </div>
 
+                {/* Honeypot anti-spam: disembunyikan dari manusia, diisi bot */}
+                <input
+                  type="text"
+                  name="website"
+                  hidden
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
+                {error && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-xs font-semibold text-red-700"
+                  >
+                    {error}
+                  </p>
+                )}
+
                 {/* Action Button: Masuk */}
                 <button
                   type="submit"
-                  className="group relative flex h-13 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[#d98a1c] px-6 text-sm font-bold tracking-wide text-white shadow-lg shadow-[#d98a1c]/25 transition-all duration-300 hover:bg-[#d98a1c]/80 hover:shadow-xl active:scale-[0.98]"
+                  disabled={pending}
+                  className="group relative flex h-13 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[#d98a1c] px-6 text-sm font-bold tracking-wide text-white shadow-lg shadow-[#d98a1c]/25 transition-all duration-300 hover:bg-[#d98a1c]/80 hover:shadow-xl active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
                 >
-                  <span>Masuk</span>
+                  <span>{pending ? "Menyimpan..." : "Masuk"}</span>
                 </button>
               </form>
             ) : (
