@@ -16,10 +16,10 @@ export const pendaftaranUmum: Pendaftaran = {
   ],
   categories: [
     "Kuliner",
-    "Industri Kreatif",
-    "Jasa & Pariwisata",
-    "Budidaya",
-    "Teknologi Manufaktur",
+    "Kerajinan",
+    "Industri Digital",
+    "Jasa",
+    "Bisnis Digital",
   ],
   requirements: [
     "Memiliki usaha yang sudah / baru berjalan.",
@@ -27,10 +27,9 @@ export const pendaftaranUmum: Pendaftaran = {
     "Produk atau jasa yang layak dikonsumsi untuk umum.",
   ],
   timeline: [
-    { date: "5 Desember 2026", label: "Open Registration" },
-    { date: "10 Desember 2026", label: "Close Registration" },
-    { date: "11 Desember 2026", label: "Announcement" },
-    { date: "12 – 13 Desember 2026", label: "Selling on Stage" },
+    { date: "10 Desember 2026", label: "Open Registration" },
+    { date: "17 Desember 2026", label: "Close Registration" },
+    { date: "7 – 8 Januari 2027", label: "Selling on Stage" },
   ],
   htm: "50k/day",
 };

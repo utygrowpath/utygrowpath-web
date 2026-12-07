@@ -106,7 +106,7 @@ export default function PendaftaranUmumPage() {
             </p>
             <h2 className="text-3xl font-bold sm:text-4xl">Pilih kategori usahamu</h2>
             <p className="mt-3 text-[#625b54]">
-              Pastikan produk atau jasmu masuk ke salah satu kategori berikut.
+              Pastikan produk atau jasamu masuk ke salah satu kategori berikut.
             </p>
           </div>
           <ul data-reveal-stagger data-sequence className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">

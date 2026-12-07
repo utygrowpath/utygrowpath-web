@@ -231,7 +231,7 @@ export default function PendaftaranMahasiswaPage() {
           <ol
             data-reveal-stagger
             data-sequence
-            className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3"
           >
             {timeline.map((item, index) => (
               <li
