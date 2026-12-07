@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "utygrowpathS4",
-    template: `%s · utygrowpathS4`,
+    default: "UTY Growpath S4",
+    template: `%s | UTY Growpath S4`,
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
