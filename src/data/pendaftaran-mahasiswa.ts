@@ -16,20 +16,20 @@ export const pendaftaranMahasiswa: Pendaftaran = {
   ],
   categories: [
     "Kuliner",
-    "Fashion & Desain",
-    "Jasa & Pariwisata",
-    "Produk Digital Kreatif",
+    "Kerajinan",
+    "Jasa",
+    "Industri",
+    "Bisnis Digital",
   ],
   requirements: [
-    "Wajib untuk Mahasiswa/i aktif yang sedang menempuh mata kuliah Krenovasi & Kewirausahaan.",
+    "Wajib untuk Mahasiswa/i aktif yang sedang menempuh mata kuliah Kewirausahaan.",
     "Stand bersifat Tim/Kelompok.",
     "Wajib mengikuti seluruh serangkaian & tahapan UTY Growpath Expo.",
   ],
   timeline: [
-    { date: "4 Desember 2026", label: "Open Registration" },
-    { date: "7 Desember 2026", label: "Close Registration" },
-    { date: "9 Desember 2026", label: "Technical Meeting" },
-    { date: "12 – 13 Desember 2026", label: "Selling on Stage" },
+    { date: "7 Desember 2026", label: "Open Registration" },
+    { date: "12 Desember 2026", label: "Close Registration" },
+    { date: "7 – 8 Januari 2026", label: "Selling on Stage" },
   ],
   htm: "FREE!",
 };

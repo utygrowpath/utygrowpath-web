@@ -378,7 +378,6 @@ export const inspirationPosts: InspirationPost[] = [
       },
     ],
   },
-  /* Halaman 2: Card 5 (Dummy 1) */
   {
     slug: "kopi-seduh-selaras-rasa-nusantara",
     title: "Street Coffe dengan konsep Casual: Tekad kuat, Passion dan Ide Kreatif",
