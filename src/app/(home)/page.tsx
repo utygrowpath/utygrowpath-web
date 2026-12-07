@@ -236,20 +236,14 @@ export default function HomePage() {
             <p className="mb-2 text-sm font-semibold text-[#528bdd]">Terima kasih atas dukungannya</p>
             <h2 className="text-3xl font-bold sm:text-4xl">Tumbuh bersama para mitra</h2>
           </div>
-          <div className="space-y-6">
-            <div data-reveal-item="up" className="rounded-xl bg-white p-5 sm:p-8">
-              <h3 className="mb-5 text-center text-sm font-semibold">Sponsor</h3>
-              <SmoothImage src={`${season4}/sponsorship/sponsor.png`} width={1100} height={400} alt="Logo sponsor UTY Growpath Expo Season 4" shellClassName="block w-full" className="h-auto max-h-80 w-full object-contain" />
+          <div data-reveal-stagger className="grid gap-6 md:grid-cols-2">
+            <div data-reveal-item="up" className="flex min-h-56 flex-col items-center rounded-2xl bg-white p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-[#2b4869]">Sponsor</h3>
+              <span className="mt-8 inline-flex rotate-[-4deg] items-center justify-center rounded-md border-2 border-double border-[#8d493a] px-5 py-3 text-sm font-bold tracking-[0.16em] text-[#8d493a] uppercase">Coming soon</span>
             </div>
-            <div data-reveal-stagger className="grid gap-6 md:grid-cols-2">
-              <div data-reveal-item="up" className="rounded-xl bg-white p-6 sm:p-8">
-                <h3 className="mb-6 text-center text-sm font-semibold">Media partner</h3>
-                <SmoothImage src={`${season4}/sponsorship/medpart.png`} width={1100} height={300} alt="Logo media partner UTY Growpath Expo Season 4" shellClassName="block w-full" className="h-auto max-h-64 w-full object-contain" />
-              </div>
-              <div data-reveal-item="up" className="rounded-xl bg-white p-6 sm:p-8">
-                <h3 className="mb-6 text-center text-sm font-semibold">Bersama UTY</h3>
-                <SmoothImage src={`${season4}/sponsorship/univ.png`} width={768} height={432} alt="Informasi Universitas Teknologi Yogyakarta" shellClassName="block w-full" className="h-auto max-h-64 w-full object-contain" />
-              </div>
+            <div data-reveal-item="up" className="flex min-h-56 flex-col items-center rounded-2xl bg-white p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-[#2b4869]">Media partner</h3>
+              <span className="mt-8 inline-flex rotate-[-4deg] items-center justify-center rounded-md border-2 border-double border-[#8d493a] px-5 py-3 text-sm font-bold tracking-[0.16em] text-[#8d493a] uppercase">Coming soon</span>
             </div>
           </div>
         </Container>
