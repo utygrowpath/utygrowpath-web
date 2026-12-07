@@ -11,7 +11,7 @@ export const siteConfig = {
   tagline: "Tumbuh bersama, berkarya nyata.",
   description:
     "UtyGrowPath adalah event tahunan yang mempertemukan tenant, komunitas, dan panitia untuk tumbuh bersama.",
-  url: "https://utygrowpath-web.vercel.app",
+  url: "https://www.utygrowpath.my.id",
   email: "growpathexpo.4@gmail.com",
   address:
     "Jl. Siliwangi Jl. Jombor Lor, Mlati Krajan, Sendangadi, Kec. Mlati, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55284 (UTY Kampus 1)",
