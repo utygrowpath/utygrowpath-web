@@ -27,9 +27,9 @@ export const pendaftaranUmum: Pendaftaran = {
     "Produk atau jasa yang layak dikonsumsi untuk umum.",
   ],
   timeline: [
-    { date: "10 Desember 2026", label: "Open Registration" },
-    { date: "17 Desember 2026", label: "Close Registration" },
-    { date: "7 – 8 Januari 2027", label: "Selling on Stage" },
+    { date: "10 Desember 2026", label: "Pembukaan Pendaftaran" },
+    { date: "17 Desember 2026", label: "Penutupan Pendaftaran" },
+    { date: "7 – 8 Januari 2027", label: "Sesi Penjualan" },
   ],
-  htm: "50k/day",
+  htm: "125k/hari",
 };
