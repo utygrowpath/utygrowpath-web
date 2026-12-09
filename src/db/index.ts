@@ -7,7 +7,9 @@ function createDb() {
   if (!url) {
     throw new Error("DATABASE_URL belum diatur (lihat .env.example)");
   }
-  return drizzle(postgres(url), { schema });
+  // prepare:false dibutuhkan transaction pooler Supabase (port 6543) yang tidak
+  // mendukung prepared statements; aman juga untuk mode session/direct.
+  return drizzle(postgres(url, { prepare: false }), { schema });
 }
 
 let db: ReturnType<typeof createDb> | undefined;
