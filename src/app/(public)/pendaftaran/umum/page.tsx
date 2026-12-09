@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
@@ -78,14 +77,6 @@ export default function PendaftaranUmumPage() {
               {intro[1]}
             </p>
             <div data-reveal-item="up" className="mt-2 flex flex-wrap justify-center gap-3">
-              <Link
-                href="https://forms.gle/FsNHRyf3o4xbq7f67"
-                target="_blank"
-                rel = "noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#e13b43] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c92e37]"
-              >
-                Daftar sekarang
-              </Link>
               <a
                 href="#syarat"
                 className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#30302f]/25 px-8 py-3 text-sm font-semibold transition-colors hover:bg-white"
@@ -272,16 +263,6 @@ export default function PendaftaranUmumPage() {
             <p className="mt-2 text-4xl leading-none font-bold text-[#30302f] sm:text-5xl">
               HTM: {htm}
             </p>
-          </div>
-          <div data-reveal-item="right" className="flex flex-col text-right items-center gap-3 md:items-end">
-            <Link
-              href="https://forms.gle/FsNHRyf3o4xbq7f67"
-              target="_blank"
-              rel = "noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#30302f] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f1f1e]"
-            >
-              Daftar sekarang
-            </Link>
           </div>
         </Container>
       </section>
