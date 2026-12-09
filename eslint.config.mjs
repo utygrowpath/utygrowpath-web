@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Runtime tooling pihak ketiga (gitignored, bukan kode proyek):
+    ".github/modernize/.runtime/**",
   ]),
 ]);
 
