@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
