@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface CompetitionItem {
   id: string;
@@ -23,9 +23,45 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
   const posterInfoDialog = useRef<HTMLDialogElement>(null);
   const [selectedPitchingStage, setSelectedPitchingStage] = useState(0);
   const [selectedPosterStage, setSelectedPosterStage] = useState(0);
+  const [openInfoDialog, setOpenInfoDialog] = useState(false);
   const pitching = items.find((i) => i.id === "pitching")!;
   const tenant = items.find((i) => i.id === "tenant")!;
   const poster = items.find((i) => i.id === "poster")!;
+
+  useEffect(() => {
+    if (!openInfoDialog) return;
+
+    const scrollY = window.scrollY;
+    const { body, documentElement } = document;
+    const previousStyles = {
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      htmlOverflow: documentElement.style.overflow,
+      htmlScrollBehavior: documentElement.style.scrollBehavior,
+    };
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    documentElement.style.overflow = "hidden";
+
+    return () => {
+      body.style.position = previousStyles.bodyPosition;
+      body.style.top = previousStyles.bodyTop;
+      body.style.left = previousStyles.bodyLeft;
+      body.style.right = previousStyles.bodyRight;
+      body.style.width = previousStyles.bodyWidth;
+      documentElement.style.overflow = previousStyles.htmlOverflow;
+      documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, scrollY);
+      documentElement.style.scrollBehavior = previousStyles.htmlScrollBehavior;
+    };
+  }, [openInfoDialog]);
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -62,7 +98,10 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
           <div className="relative z-10 mt-5 flex justify-end">
             <button
               type="button"
-              onClick={() => pitchingInfoDialog.current?.showModal()}
+              onClick={() => {
+                pitchingInfoDialog.current?.showModal();
+                setOpenInfoDialog(true);
+              }}
               className="inline-flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#8d493a] transition-colors hover:bg-[#fff2df] active:bg-[#f8e9c9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8e9c9]"
             >
               Info
@@ -101,7 +140,10 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
           <div className="relative z-10 mt-5 flex justify-end">
             <button
               type="button"
-              onClick={() => tenantInfoDialog.current?.showModal()}
+              onClick={() => {
+                tenantInfoDialog.current?.showModal();
+                setOpenInfoDialog(true);
+              }}
               className="inline-flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#2b527d] transition-colors hover:bg-[#e8eff7] active:bg-[#d6e2f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Info
@@ -140,7 +182,10 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
           <div className="relative z-10 mt-5 flex justify-end">
             <button
               type="button"
-              onClick={() => posterInfoDialog.current?.showModal()}
+              onClick={() => {
+                posterInfoDialog.current?.showModal();
+                setOpenInfoDialog(true);
+              }}
               className="inline-flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-[#30302f] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#544d47] active:bg-[#242423] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a1c]"
             >
               Info
@@ -151,6 +196,7 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
 
       <dialog
         ref={pitchingInfoDialog}
+        onClose={() => setOpenInfoDialog(false)}
         aria-labelledby="pitching-info-title"
         aria-describedby="pitching-info-summary"
         onClick={(event) => {
@@ -227,6 +273,7 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
 
       <dialog
         ref={tenantInfoDialog}
+        onClose={() => setOpenInfoDialog(false)}
         aria-labelledby="tenant-info-title"
         aria-describedby="tenant-info-summary"
         onClick={(event) => {
@@ -285,6 +332,7 @@ export function CompetitionBentoSection({ items }: CompetitionBentoSectionProps)
 
       <dialog
         ref={posterInfoDialog}
+        onClose={() => setOpenInfoDialog(false)}
         aria-labelledby="poster-info-title"
         aria-describedby="poster-info-summary"
         onClick={(event) => {
