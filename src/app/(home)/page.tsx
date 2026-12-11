@@ -14,7 +14,7 @@ import { SmoothImage } from "@/components/ui/smooth-image";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 const season4 = "/images/2026/season4";
-const youtubeVideoId = "";
+const youtubeVideoId = "aiJf-bpl8HY";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -150,7 +150,6 @@ export default function HomePage() {
           </div>
 
           <div
-            data-reveal-item="zoom"
             className="group relative mx-auto aspect-video w-full max-w-5xl overflow-hidden rounded-2xl border-4 border-white bg-[#23201d] shadow-[0_28px_70px_-24px_rgba(43,72,105,0.35)] ring-1 ring-[#eadbbd]/70 sm:rounded-3xl"
           >
             {youtubeVideoId ? (
@@ -158,6 +157,9 @@ export default function HomePage() {
                 className="h-full w-full"
                 src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}`}
                 title="Video UTY Growpath Expo"
+                width="1280"
+                height="720"
+                loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               />
