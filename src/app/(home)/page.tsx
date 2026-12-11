@@ -75,8 +75,8 @@ const competitionsData: CompetitionItem[] = [
   },
   {
     id: "pitching",
-    title: "Pitching",
-    description: "Presentasikan ide dan potensi terbaik dari tenantmu.",
+    title: "Video Pitching",
+    description: "Tuangkan ide, kreativitas, dan inovasi bisnismu dalam bentuk video.",
     category: "Internal",
     motif: `${season4}/motif/motif2.png`,
     mark: "pitching",
