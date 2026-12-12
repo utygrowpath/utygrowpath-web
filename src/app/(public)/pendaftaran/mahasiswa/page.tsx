@@ -81,7 +81,7 @@ export default function PendaftaranMahasiswaPage() {
               <Link
                 href="https://forms.gle/JmjuVNZPMTCeWDLV7"
                 target="_blank"
-                rel = "noopener noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#e13b43] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c92e37]"
               >
                 Daftar sekarang
@@ -286,7 +286,7 @@ export default function PendaftaranMahasiswaPage() {
               <Link
                 href="https://forms.gle/JmjuVNZPMTCeWDLV7"
                 target="_blank"
-                rel = "nonpener noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#30302f] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f1f1e]"
               >
                 Daftar sekarang
@@ -320,17 +320,6 @@ export default function PendaftaranMahasiswaPage() {
               pendaftaran ditutup.
             </p>
             <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70">
-              <a
-                href={`https://${siteConfig.socials.website}`}
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                Website:{" "}
-                <span className="font-medium text-[#f7cb4d]">
-                  {siteConfig.socials.website}
-                </span>
-              </a>
               <span>
                 Email:{" "}
                 <span className="font-medium text-[#f7cb4d]">{siteConfig.email}</span>
@@ -358,22 +347,6 @@ export default function PendaftaranMahasiswaPage() {
                 className="object-cover"
               />
             </div>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-              {siteConfig.phones.map((phone) => (
-                <li
-                  key={phone.number}
-                  className="rounded-xl border border-white/10 bg-white/5 p-5 text-center"
-                >
-                  <p className="font-semibold">{phone.contact}</p>
-                  <a
-                    href={`tel:${phone.tel}`}
-                    className="mt-1 block text-sm text-white/70 transition-colors hover:text-white"
-                  >
-                    {phone.number}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </Container>
       </section>
