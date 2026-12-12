@@ -293,39 +293,10 @@ export default function PendaftaranUmumPage() {
             <h2 className="text-3xl font-bold sm:text-4xl">Hubungi kami</h2>
           </div>
 
-          <ul data-reveal-stagger className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
-            {siteConfig.phones.map((phone) => (
-              <li
-                key={phone.number}
-                data-reveal-item="up"
-                className="rounded-xl border border-white/10 bg-white/5 p-6 text-center"
-              >
-                <p className="text-lg font-semibold">{phone.contact}</p>
-                <a
-                  href={`tel:${phone.tel}`}
-                  className="mt-1 block text-white/70 transition-colors hover:text-white"
-                >
-                  {phone.number}
-                </a>
-              </li>
-            ))}
-          </ul>
-
           <div
             data-reveal-item="up"
             className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm"
           >
-            <a
-              href={`https://${siteConfig.socials.website}`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-white/70 transition-colors hover:text-white"
-            >
-              Website:{" "}
-              <span className="font-medium text-[#f7cb4d]">
-                {siteConfig.socials.website}
-              </span>
-            </a>
             <span className="text-white/70">
               Email:{" "}
               <span className="font-medium text-[#f7cb4d]">{siteConfig.email}</span>

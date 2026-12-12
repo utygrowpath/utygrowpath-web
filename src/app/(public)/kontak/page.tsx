@@ -13,7 +13,7 @@ const socialLinks: { label: string; href: string }[] = [
   { label: "LinkedIn", href: siteConfig.socials.linkedin },
 ];
 
-function ContactIcon({ type }: { type: "address" | "email" | "phone" }) {
+function ContactIcon({ type }: { type: "address" | "email" }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
       {type === "address" ? (
@@ -21,13 +21,11 @@ function ContactIcon({ type }: { type: "address" | "email" | "phone" }) {
           <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" strokeWidth="1.7" />
           <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.7" />
         </>
-      ) : type === "email" ? (
+      ) : (
         <>
           <path d="M3.75 6.75h16.5v10.5H3.75V6.75Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
           <path d="m4.5 7.5 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
         </>
-      ) : (
-        <path d="M7.2 3.75h2.4l1.2 4.1-1.8 1.6a14 14 0 0 0 5.55 5.55l1.6-1.8 4.1 1.2v2.4a2 2 0 0 1-2.15 2A15.9 15.9 0 0 1 5.2 5.9a2 2 0 0 1 2-2.15Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
       )}
     </svg>
   );
@@ -187,30 +185,6 @@ export default function KontakPage() {
                   <a href={`mailto:${siteConfig.email}`} className="mt-1 inline-block break-all text-sm font-normal text-[#2b4869] hover:underline">
                     {siteConfig.email}
                   </a>
-                </div>
-              </article>
-
-              <article data-reveal-item className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f7cb4d]/25 text-[#2b4869]">
-                  <ContactIcon type="phone" />
-                </span>
-                <div>
-                  <h3 className="text-xs font-bold tracking-wider text-[#ed8b36] uppercase">PHONE</h3>
-                  <div className="mt-1 space-y-1 text-sm leading-6 font-normal text-[#2b4869]">
-                    {siteConfig.phones.map((phone) => (
-                      <p key={phone.tel}>
-                        <a
-                          href={`https://wa.me/${phone.tel.replace(/^\+/, "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:underline"
-                        >
-                          {phone.number}
-                        </a>
-                        <span>{` (${phone.contact})`}</span>
-                      </p>
-                    ))}
-                  </div>
                 </div>
               </article>
 
