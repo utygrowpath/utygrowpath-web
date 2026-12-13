@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 
 import { siteConfig } from "@/config/site";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {`(function(){var path=location.pathname;if(path==='/peserta'||path==='/tentang-kami'||path==='/_not-found'){return;}try{if(sessionStorage.getItem('uty_growpath_splash_viewed')){return;}}catch(e){}document.documentElement.classList.add('splash-active');})();`}
         </Script>
         {children}
+        <Analytics />
       </body>
     </html>
   );
