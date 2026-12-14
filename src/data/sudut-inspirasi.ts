@@ -184,6 +184,108 @@ export const inspirationPosts: InspirationPost[] = [
     ],
   },
   {
+    slug: "growtell-s4-episode-5-tim-mortara-mortar-ramah-lingkungan",
+    title:
+      "Cerita Tim Mortara: Menyulap Limbah Tani Jadi Mortar Ramah Lingkungan",
+    author: "utygrowpath",
+    category: "Eco & Green Living",
+    date: "2026-12-03",
+    image: "/images/2026/sudut-inspirasi/s4/grow-eps5-cover.png",
+    productImage: "/images/2026/sudut-inspirasi/s4/isi-eps5-1.png",
+    productImages: [
+      "/images/2026/sudut-inspirasi/s4/isi-eps5-1.png",
+      "/images/2026/sudut-inspirasi/s4/isi-eps5-2.png",
+    ],
+    excerpt:
+      "Kisah Tim Mortara, pemenang program P2MW 2026 dari UTY yang menyulap limbah pertanian berupa abu sekam padi dan abu sabut kelapa menjadi mortar konstruksi tahan panas, kedap air, dan anti jamur hingga melangkah ke KMI Expo UNSOED 2026.",
+    body: [
+      "Halo Sobat UTY! Kenalin, kami dari Tim Mortara, pemenang program P2MW 2026. Selama ini, limbah hasil pertanian sering dianggap cuma berakhir jadi pupuk—atau malah terlupakan. Padahal, kalau diolah dengan tepat, sisa panen itu bisa naik kasta jadi bahan bangunan yang kuat dan ramah lingkungan. Yuk, intip perjalanan kami!",
+    ],
+    subsections: [
+      {
+        heading: "Mengenal Mortara: Mortar Ramah Lingkungan dari Limbah Tani",
+        content:
+          "Mortara adalah mortar ramah lingkungan yang meramu abu sekam padi dan abu sabut kelapa menjadi bahan konstruksi andalan.\n\nHasilnya bukan sekadar \"bisa dipakai\", tapi tahan panas, kedap air, dan anti jamur—pas banget buat perekat keramik maupun pelapis dinding. Kualitas terjaga, bumi pun ikut bernapas lega.",
+      },
+      {
+        heading: "Pre-Order Terbuka: Kualitas Terjaga, Ramah Kantong",
+        content:
+          "Kabar baik buat Sobat UTY yang lagi bangun atau renovasi ruang: Mortara sudah membuka Pre-Order! Dengan harga Rp220.000 per 25 kg (sekitar Rp8.800/kg), kamu sudah bisa dapetin material berkualitas yang ramah kantong sekaligus ramah lingkungan. Nyaman di rumah, aman buat bumi.",
+      },
+      {
+        heading: "Awal Mula: Dari Brainstorming PKM-K 2025 hingga Upgrade di P2MW 2026",
+        content:
+          "Semua berawal dari sesi brainstorming tim saat ikut PKM-K 2025. Kepala sempat panas memutar otak mencari ide hijau yang real berdampak.\n\nDari situlah tercetus racikan awal Mortara: memadukan karakter limbah pertanian dengan standar konstruksi yang solid. Awalnya sih masih 2-in-1 (tahan panas dan kedap air), lalu di P2MW 2026 kami upgrade lagi dengan perlindungan anti jamur.",
+      },
+      {
+        heading: "Puluhan Eksperimen & Proses Trial and Error",
+        content:
+          "Di balik produk yang siap pakai, ada puluhan kali eksperimen yang bikin kepala pusing tujuh keliling. Racik formula, uji coba, gagal, lalu ulang lagi—begitu terus sampai ketemu komposisi yang pas dan praktis dipakai. Capek? Valid. Tapi proses trial and error inilah yang bikin tim kami makin solid dan menikmati setiap tahapnya.",
+      },
+      {
+        heading: "Melangkah Lebih Jauh ke KMI Expo UNSOED 2026",
+        content:
+          "Langkah Mortara juga membawa kami melangkah lebih jauh ke KMI Expo UNSOED 2026. Di sana, kami ketemu banyak pebisnis muda lintas kampus dengan ide-ide yang nggak kalah keren. Saling tukar cerita, sharing strategi, sampai bangun networking—rasanya seperti membuka jendela baru tentang dunia wirausaha mahasiswa.",
+      },
+      {
+        heading: "Tantangan: Mengubah Riset Kampus Jadi Produk Siap Pasar",
+        content:
+          "Dari perjalanan ini, kami belajar bahwa bikin bisnis itu bukan cuma soal produk bagus di atas kertas. Mulai dari riset, uji produk, ngatur keuangan, sampai bagi tugas tim—semuanya harus jalan beriringan. Tantangan terbesarnya adalah mengubah riset kampus jadi produk yang benar-benar layak dan siap dipercaya pasar.",
+      },
+      {
+        heading: "Pesan Inspirasi untuk Sobat UTY",
+        content:
+          "\"Jangan nunggu sempurna buat mulai. Setiap proses pasti ada tantangannya—dan kalau kamu berani melewatinya, hasil baiknya pelan-pelan akan menyusul.\"",
+      },
+    ],
+  },
+  {
+    slug: "growtell-s4-episode-6-darma-shoesgap-laundry",
+    title:
+      "Cerita Darma & ShoesGap Laundry: Ubah Pengalaman Laundry Jadi Bisnis Cuci Sepatu Mahasiswa",
+    author: "utygrowpath",
+    category: "Jasa & Layanan",
+    date: "2026-12-10",
+    image: "/images/2026/sudut-inspirasi/s4/grow-eps6-cover.png",
+    productImage: "/images/2026/sudut-inspirasi/s4/isi-eps6-1.png",
+    productImages: [
+      "/images/2026/sudut-inspirasi/s4/isi-eps6-1.png",
+      "/images/2026/sudut-inspirasi/s4/isi-eps6-2.png",
+    ],
+    excerpt:
+      "Kisah Darma, mahasiswa Ilmu Komunikasi UTY 2024 yang mengubah pengalaman laundry sejak SMK menjadi ShoesGap Laundry—bisnis jasa cuci sepatu bermodal Rp500.000 dengan pelanggan lintas kampus di Yogyakarta.",
+    body: [
+      "Halo Sobat UTY! Kenalin, aku Darma dari Prodi Ilmu Komunikasi angkatan 2024. Di tengah kesibukan kuliah, saat ini aku lagi merintis bisnis jasa cuci sepatu bernama ShoesGap Laundry. Berawal dari jeli melihat peluang di sekitar, usaha ini jadi langkah pertamaku terjun ke dunia wirausaha mahasiswa. Yuk, simak ceritaku!",
+    ],
+    subsections: [
+      {
+        heading: "Berakar dari Pengalaman Laundry Sejak SMK",
+        content:
+          "Ide ShoesGap Laundry sebenarnya berakar dari pengalamanku sejak zaman SMK. Waktu itu aku sudah terbiasa berkecimpung di dunia laundry—mulai dari laundry baju, motor, sampai boneka. Pas praktik cuci sepatu, aku ngerasa hasilnya masih kurang bersih dan ngerasa \"gatal\" buat ngulik lebih dalam. Dari situlah muncul ide buat buka jasa cuci sepatu sendiri!",
+      },
+      {
+        heading: "Tantangan Awal: Melawan Rasa Malu dan Minder",
+        content:
+          "Tantangan terbesar saat pertama kali merintis? Ternyata bukan soal teknis nyuci, tapi melawan rasa malu dan minder.\n\nDi awal mulai, rasanya masih grogi dan terbata-bata pas harus menawarkan jasa ke orang lain. Solusinya simpel tapi butuh tekad: lawan aja rasa takut itu dan terus memberanikan diri buat nawarin jasa secara langsung.",
+      },
+      {
+        heading: "Bertumbuh Bersama Proses: Percaya Diri & Skill Makin Terasah",
+        content:
+          "Sejak usaha ini berjalan, perubahan paling besar justru terasa pada diriku sendiri. Rasa percaya diri makin meningkat, keraguan perlahan berkurang, dan skill teknis pun makin terasah. Dari yang awalnya bingung cara menangani bahan sepatu yang susah dicuci, aku terus cari info dan belajar sampai akhirnya jadi ilmu baru yang berharga.",
+      },
+      {
+        heading: "Modal Rp500.000, Pelanggan Meluas Lintas Kampus",
+        content:
+          "Dengan modal awal sekitar Rp500.000, perlahan ShoesGap Laundry mulai menunjukkan perkembangan nyata. Rata-rata tiap bulan ada sekitar 5–10 pasang sepatu yang masuk dengan omzet mencapai Rp500.000 hingga Rp600.000 saat ramai. Konsumennya pun meluas lewat networking—nggak cuma mahasiswa UTY, tapi juga merambah ke teman-teman dari UGM, UNY, Sanata Dharma, hingga Mercu Buana!",
+      },
+      {
+        heading: "Pesan Inspirasi untuk Sobat UTY",
+        content:
+          "\"PD aja dulu dan jangan ragu. Hajar aja sebagai pengalaman—walaupun di awal masih banyak kekurangan, jadikan semua itu proses belajar.\"",
+      },
+    ],
+  },
+  {
     slug: "feys-kitchen-gluten-free-healthy",
     title: "Discover Fey's Kitchen – Your Gluten-Free & Healthy",
     author: "utygrowpath",
