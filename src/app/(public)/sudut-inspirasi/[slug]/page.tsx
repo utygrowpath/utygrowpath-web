@@ -166,6 +166,31 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
 
             if (!singleImg) return null;
 
+            const sourceAspectRatio =
+              post.slug === "growtell-s4-episode-5-tim-mortara-mortar-ramah-lingkungan"
+                ? "aspect-[907/688]"
+                : post.slug === "growtell-s4-episode-6-darma-shoesgap-laundry"
+                  ? "aspect-[907/520]"
+                  : null;
+
+            if (sourceAspectRatio) {
+              return (
+                <div
+                  className={`relative mx-auto w-full max-w-3xl ${sourceAspectRatio} overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_36px_-20px_rgba(43,72,105,0.35)]`}
+                >
+                  <SmoothImage
+                    src={singleImg}
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    alt={post.title}
+                    shellClassName="absolute inset-0"
+                    className="object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
+              );
+            }
+
             if (isLandscape) {
               return (
                 <div className="relative mx-auto w-full max-w-3xl aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_36px_-20px_rgba(43,72,105,0.35)]">
