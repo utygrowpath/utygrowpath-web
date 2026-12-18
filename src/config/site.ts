@@ -15,15 +15,10 @@ export const siteConfig = {
   email: "growpathexpo.4@gmail.com",
   address:
     "Jl. Siliwangi Jl. Jombor Lor, Mlati Krajan, Sendangadi, Kec. Mlati, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55284 (UTY Kampus 1)",
-  phones: [
-    { number: "+62 812-3914-4964", contact: "Thania", tel: "+6281239144964" },
-    { number: "+62 852-9258-0054", contact: "Pak Adi", tel: "+6285292580054" },
-  ],
   socials: {
     instagram: "https://www.instagram.com/utygrowpath.expo?xtok=eXQ2dzlnY2wxYmNh",
     tiktok: "https://www.tiktok.com/@utygrowpath.expo?_r=1&_t=ZS-9BLTj3wHrBH",
     youtube: "",
-    website: "utygrowpath.com",
     linkedin: "https://www.linkedin.com/company/utygrowpath/",
   },
 } as const;

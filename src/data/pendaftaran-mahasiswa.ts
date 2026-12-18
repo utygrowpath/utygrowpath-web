@@ -27,9 +27,9 @@ export const pendaftaranMahasiswa: Pendaftaran = {
     "Wajib mengikuti seluruh serangkaian & tahapan UTY Growpath Expo.",
   ],
   timeline: [
-    { date: "7 Desember 2026", label: "Open Registration" },
-    { date: "12 Desember 2026", label: "Close Registration" },
-    { date: "7 – 8 Januari 2026", label: "Selling on Stage" },
+    { date: "7 Desember 2026", label: "Pembukaan Pendaftaran" },
+    { date: "12 Desember 2026", label: "Penutupan Pendaftaran" },
+    { date: "7 – 8 Januari 2026", label: "Sesi Penjualan" },
   ],
   htm: "FREE!",
 };

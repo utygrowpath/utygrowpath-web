@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
@@ -78,14 +77,6 @@ export default function PendaftaranUmumPage() {
               {intro[1]}
             </p>
             <div data-reveal-item="up" className="mt-2 flex flex-wrap justify-center gap-3">
-              <Link
-                href="https://forms.gle/FsNHRyf3o4xbq7f67"
-                target="_blank"
-                rel = "noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#e13b43] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#c92e37]"
-              >
-                Daftar sekarang
-              </Link>
               <a
                 href="#syarat"
                 className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#30302f]/25 px-8 py-3 text-sm font-semibold transition-colors hover:bg-white"
@@ -273,16 +264,6 @@ export default function PendaftaranUmumPage() {
               HTM: {htm}
             </p>
           </div>
-          <div data-reveal-item="right" className="flex flex-col text-right items-center gap-3 md:items-end">
-            <Link
-              href="https://forms.gle/FsNHRyf3o4xbq7f67"
-              target="_blank"
-              rel = "noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#30302f] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1f1f1e]"
-            >
-              Daftar sekarang
-            </Link>
-          </div>
         </Container>
       </section>
 
@@ -312,39 +293,10 @@ export default function PendaftaranUmumPage() {
             <h2 className="text-3xl font-bold sm:text-4xl">Hubungi kami</h2>
           </div>
 
-          <ul data-reveal-stagger className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
-            {siteConfig.phones.map((phone) => (
-              <li
-                key={phone.number}
-                data-reveal-item="up"
-                className="rounded-xl border border-white/10 bg-white/5 p-6 text-center"
-              >
-                <p className="text-lg font-semibold">{phone.contact}</p>
-                <a
-                  href={`tel:${phone.tel}`}
-                  className="mt-1 block text-white/70 transition-colors hover:text-white"
-                >
-                  {phone.number}
-                </a>
-              </li>
-            ))}
-          </ul>
-
           <div
             data-reveal-item="up"
             className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm"
           >
-            <a
-              href={`https://${siteConfig.socials.website}`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-white/70 transition-colors hover:text-white"
-            >
-              Website:{" "}
-              <span className="font-medium text-[#f7cb4d]">
-                {siteConfig.socials.website}
-              </span>
-            </a>
             <span className="text-white/70">
               Email:{" "}
               <span className="font-medium text-[#f7cb4d]">{siteConfig.email}</span>
