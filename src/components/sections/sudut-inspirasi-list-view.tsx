@@ -21,17 +21,27 @@ export function SudutInspirasiListView({ posts }: SudutInspirasiListViewProps) {
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 
-  const categories = [
-    "Semua",
-    ...Array.from(
-      new Set(orderedPosts.map((p) => p.category).filter(Boolean) as string[]),
-    ),
-  ];
+  const categoryGroups: Record<string, string[]> = {
+    "Kuliner": ["Food & Beverage"],
+    "Bisnis & Teknologi": [
+      "Bisnis & Teknologi",
+      "Teknologi & Bisnis",
+      "Teknologi & Kreatif",
+      "Sosial & Bisnis",
+      "Digital & Gaming",
+    ],
+    "Jasa & Layanan": ["Jasa & Layanan"],
+    "Eco & Green Living": ["Eco & Green Living"],
+    "Kreatif & Desain": ["Kreatif & Desain"],
+  };
+  const categories = ["Semua", ...Object.keys(categoryGroups)];
 
   const filteredPosts =
     selectedCategory === "Semua"
       ? orderedPosts
-      : orderedPosts.filter((p) => p.category === selectedCategory);
+      : orderedPosts.filter((p) =>
+          categoryGroups[selectedCategory]?.includes(p.category ?? ""),
+        );
 
   const totalPages = Math.ceil(filteredPosts.length / itemsPerPage);
   const paginatedPosts = filteredPosts.slice(
@@ -63,24 +73,26 @@ export function SudutInspirasiListView({ posts }: SudutInspirasiListViewProps) {
           bisnis yang baik adalah bisnis yang belajar dari kegagalan. Baca
           selengkapnya:
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-          {categories.map((category) => {
-            const isActive = selectedCategory === category;
+        <div className="w-full overflow-x-auto overscroll-x-contain pb-2">
+          <div className="flex w-max min-w-full flex-nowrap items-center justify-start gap-2 px-1 sm:justify-center sm:gap-2.5">
+            {categories.map((category) => {
+              const isActive = selectedCategory === category;
 
-            return (
-              <button
-                key={category}
-                onClick={() => handleCategoryChange(category)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold tracking-wide transition-all sm:text-sm ${
-                  isActive
-                    ? "bg-[#2b4869] text-white shadow-md shadow-[#2b4869]/25 scale-105"
-                    : "border border-[#eadbbd] bg-white text-[#625b54] hover:border-[#2b4869]/40 hover:bg-[#fffdfa]"
-                }`}
-              >
-                <span>{category}</span>
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={category}
+                  onClick={() => handleCategoryChange(category)}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold tracking-wide transition-all sm:text-sm ${
+                    isActive
+                      ? "scale-105 bg-[#2b4869] text-white shadow-md shadow-[#2b4869]/25"
+                      : "border border-[#eadbbd] bg-white text-[#625b54] hover:border-[#2b4869]/40 hover:bg-[#fffdfa]"
+                  }`}
+                >
+                  <span>{category}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
