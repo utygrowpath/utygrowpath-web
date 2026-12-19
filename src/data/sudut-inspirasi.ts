@@ -278,6 +278,56 @@ export const inspirationPosts: InspirationPost[] = [
     ],
   },
   {
+    slug: "growtell-s4-episode-7-fadly-maulana-garda-tech",
+    title: "Dari Lomba Lintas Negara Jadi Agensi 9 Bulan: Kisah Founder Garda Tech",
+    author: "utygrowpath",
+    category: "Teknologi & Bisnis",
+    date: "2026-12-17",
+    image: "/images/2026/sudut-inspirasi/s4/grow-eps7-cover.webp",
+    productImage: "/images/2026/sudut-inspirasi/s4/isi-eps7-1.webp",
+    productImages: [
+      "/images/2026/sudut-inspirasi/s4/isi-eps7-1.webp",
+      "/images/2026/sudut-inspirasi/s4/isi-eps7-2.webp",
+    ],
+    excerpt:
+      "Fadly Maulana, mahasiswa Sistem Informasi UTY angkatan 2023, bercerita tentang perjalanan Garda Tech dari pengalaman mengikuti lomba web internasional hingga membangun agensi marketing dan otomatisasi sistem bisnis yang berusia sembilan bulan.",
+    body: [
+      "Salam sukses, Sobat UTY! Kenalin, aku Fadly, mahasiswa Sistem Informasi angkatan 2023. Mungkin pernah terlintas di pikiran Sobat UTY untuk membangun bisnis, tapi belum tentu mudah untuk mulai menjalankannya. Di sini, aku mau cerita perjalanan “Just Do It” ala aku dan tim saat membangun agensi Garda Tech.",
+    ],
+    subsections: [
+      {
+        heading: "Mengenal Garda Tech",
+        content:
+          "Garda Tech adalah agensi yang bergerak di bidang layanan marketing dan otomatisasi sistem bisnis untuk UMKM maupun korporasi. Melalui layanan marketing, kami membantu bisnis menyusun strategi pemasaran, mengelola konten, dan menjangkau audiens yang tepat. Lewat otomatisasi sistem, kami merapikan alur kerja dan mengurangi proses manual berulang agar operasional berjalan lebih cepat dan teratur.",
+      },
+      {
+        heading: "Berawal dari Lomba Web Internasional",
+        content:
+          "Semuanya berawal dari kami bertiga. Waktu itu, aku bersama teman-teman mengikuti lomba web internasional lewat tim USH (UTY Software House). Buatku, arena belajar tidak hanya ada di dalam kampus. Di luar sana, kami bertemu orang-orang berpengalaman. Target kami bukan sekadar menang, tapi juga pulang membawa pengetahuan baru dan relasi yang luas.",
+      },
+      {
+        heading: "Memilih Menjadi Mitra, Bukan Sekadar Agensi",
+        content:
+          "Melihat kebutuhan pasar dan perkembangan teknologi, muncul celetukan, “Gimana kalau bikin agensi?” Kami lalu menghadapi pertanyaan besar: mau jadi agensi yang hanya menyelesaikan pekerjaan lalu lepas tangan, atau menjadi mitra yang benar-benar membantu klien berkembang? Kami memilih jalur kedua. Karena itu, sejak awal kami membangun SOP, kontrak, dan legalitas.",
+      },
+      {
+        heading: "Tantangan Terbesar: Membangun Kepercayaan",
+        content:
+          "Tantangan paling berat adalah membangun kepercayaan klien, apalagi banyak yang pernah kecewa karena tidak mendapat kabar dari penyedia jasa. Menawarkan layanan dengan daftar fitur dan rentang harga saja tidak cukup. Klien datang membawa masalah dan mencari solusi yang sederhana. Fitur canggih pun tidak berguna kalau justru membuat mereka bingung. Dari 500 klien yang kami hubungi, hanya dua yang menjadi klien. Dari proses itu, kami belajar membaca kebutuhan pasar.",
+      },
+      {
+        heading: "Membangun Tim dan Mengembangkan Garda Tech",
+        content:
+          "Dibanding saat kami masih bertiga, sekarang tim makin solid dengan peran seperti Project Manager, Business Development, media sosial, dan desain. Saat merekrut teman, kami juga menyiapkan onboarding, riset, dan bimbingan agar kerja sama tidak berhenti setelah satu tugas selesai. Kami turut menggelar GTNIC (Garda Tech National Innovation Competition). Pada usia bisnis sembilan bulan, omzet kami sudah menembus dua digit.",
+      },
+      {
+        heading: "Pesan untuk Tim dan Sobat UTY",
+        content:
+          "“Kepada tim, saya ingin mengucapkan terima kasih sudah menemani membangun bisnis sampai ke titik ini. Kalian semua hebat, dan saya bersyukur punya tim seperti kalian.”\n\n“Dan kepada Sobat UTY, bercita-citalah sebanyak-banyaknya, berkeinginanlah seluas-luasnya. Ketika salah satu mimpimu terjatuh, percayalah ada pengalaman berharga yang bisa kamu dapatkan. Because you are still young. Then use up your quota of failures.”",
+      },
+    ],
+  },
+  {
     slug: "feys-kitchen-gluten-free-healthy",
     title: "Discover Fey's Kitchen – Your Gluten-Free & Healthy",
     author: "utygrowpath",
