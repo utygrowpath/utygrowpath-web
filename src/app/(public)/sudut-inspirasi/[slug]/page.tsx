@@ -133,6 +133,41 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
               post.slug === "cerita-sekala-outdoor-perjalanan-dhea-tim" ||
               post.slug === "meraih-peluang-meramu-rasa-perjalanan-world-tea";
 
+            if (
+              post.slug === "growtell-s4-episode-7-fadly-maulana-garda-tech" &&
+              post.productImages &&
+              post.productImages.length > 1
+            ) {
+              return (
+                <div className="flex w-full flex-col items-center gap-5 lg:flex-row lg:justify-center lg:gap-3">
+                  {post.productImages.slice(0, 2).map((imgSrc, idx) => (
+                    <div
+                      key={imgSrc}
+                      className={`relative ${
+                        idx === 0
+                          ? "w-full max-w-3xl aspect-[907/520] lg:h-80 lg:w-[558px] lg:max-w-none lg:shrink-0"
+                          : "h-72 w-[165px] aspect-[523/914] lg:h-80 lg:w-[183px] lg:shrink-0"
+                      } overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_36px_-20px_rgba(43,72,105,0.35)]`}
+                    >
+                      <SmoothImage
+                        src={imgSrc}
+                        fill
+                        priority={idx === 0}
+                        sizes={
+                          idx === 0
+                            ? "(max-width: 768px) 100vw, 768px"
+                            : "(max-width: 380px) 100vw, 320px"
+                        }
+                        alt={`${post.title} - Footage ${idx + 1}`}
+                        shellClassName="absolute inset-0"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              );
+            }
+
             // Jika ada multiple product images, ambil maksimal 2 foto (potret)
             if (post.productImages && post.productImages.length > 1) {
               const displayImages = post.productImages.slice(0, 2);
@@ -169,7 +204,8 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
             const sourceAspectRatio =
               post.slug === "growtell-s4-episode-5-tim-mortara-mortar-ramah-lingkungan"
                 ? "aspect-[907/688]"
-                : post.slug === "growtell-s4-episode-6-darma-shoesgap-laundry"
+                : post.slug === "growtell-s4-episode-6-darma-shoesgap-laundry" ||
+                    post.slug === "growtell-s4-episode-7-fadly-maulana-garda-tech"
                   ? "aspect-[907/520]"
                   : null;
 
