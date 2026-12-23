@@ -6,6 +6,7 @@ import gsap from "gsap";
 
 import type { DocumentationItem } from "@/types/content";
 import { SmoothImage } from "@/components/ui/smooth-image";
+import { YouTubeClickToLoad } from "@/components/ui/youtube-click-to-load";
 
 type LightboxProps = {
   /** Daftar season aktif. Urutan array = urutan navigasi prev/next. */
@@ -236,14 +237,13 @@ function LightboxDialog({
                   />
                 </div>
               ) : item.youtubeId ? (
-                <iframe
+                <YouTubeClickToLoad
                   key={item.slug}
-                  src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0`}
+                  videoId={item.youtubeId}
                   title={item.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  className="aspect-video w-full rounded-2xl border-0"
+                  poster={item.poster}
+                  className="w-full rounded-2xl"
+                  frameClassName="rounded-2xl border-0"
                 />
               ) : (
                 <video
