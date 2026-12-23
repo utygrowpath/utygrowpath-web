@@ -11,6 +11,7 @@ import { CompetitionBentoSection, type CompetitionItem } from "@/components/sect
 import { OpenTalentSection } from "@/components/sections/open-talent-section";
 import { EventCardsCarousel } from "@/components/sections/event-cards-carousel";
 import { SmoothImage } from "@/components/ui/smooth-image";
+import { YouTubeClickToLoad } from "@/components/ui/youtube-click-to-load";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 const season4 = "/images/2026/season4";
@@ -149,19 +150,11 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div
-            className="group relative mx-auto aspect-video w-full max-w-5xl overflow-hidden rounded-2xl border-4 border-white bg-[#23201d] shadow-[0_28px_70px_-24px_rgba(43,72,105,0.35)] ring-1 ring-[#eadbbd]/70 sm:rounded-3xl"
-          >
+          <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border-4 border-white bg-[#23201d] shadow-[0_28px_70px_-24px_rgba(43,72,105,0.35)] ring-1 ring-[#eadbbd]/70 sm:rounded-3xl">
             {youtubeVideoId ? (
-              <iframe
-                className="h-full w-full"
-                src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}`}
-                title="Video UTY Growpath Expo"
-                width="1280"
-                height="720"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
+              <YouTubeClickToLoad
+                videoId={youtubeVideoId}
+                title="Mengenal UTY Growpath Expo Season 4 | Cerita & Perjalanan"
               />
             ) : (
               <div className="relative flex h-full w-full items-center justify-center">

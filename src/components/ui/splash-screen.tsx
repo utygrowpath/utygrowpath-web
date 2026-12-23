@@ -88,6 +88,9 @@ export function SplashScreen({ onComplete, forceShow = false }: SplashScreenProp
             src="/images/2026/season4/motif/frame2-fit.svg"
             alt=""
             priority
+            loading="eager"
+            decoding="sync"
+            unoptimized
             fill
             sizes="34vw"
             className="object-cover object-center"
@@ -100,6 +103,9 @@ export function SplashScreen({ onComplete, forceShow = false }: SplashScreenProp
             src="/images/2026/season4/motif/frame1-fit.svg"
             alt=""
             priority
+            loading="eager"
+            decoding="sync"
+            unoptimized
             fill
             sizes="34vw"
             className="object-cover object-center"
@@ -112,6 +118,9 @@ export function SplashScreen({ onComplete, forceShow = false }: SplashScreenProp
             src="/images/2026/season4/motif/frame3-fit.svg"
             alt=""
             priority
+            loading="eager"
+            decoding="sync"
+            unoptimized
             fill
             sizes="34vw"
             className="object-cover object-center"
@@ -137,6 +146,9 @@ export function SplashScreen({ onComplete, forceShow = false }: SplashScreenProp
             width={260}
             height={260}
             priority
+            loading="eager"
+            decoding="sync"
+            unoptimized
             className="relative z-10 h-full w-full object-contain"
           />
         </div>
