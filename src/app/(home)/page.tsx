@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
@@ -18,8 +18,14 @@ const season4 = "/images/2026/season4";
 const youtubeVideoId = "aiJf-bpl8HY";
 
 export const metadata: Metadata = {
-  title: "Home",
-  description: "UTY Growpath Expo Season 4 â€” Where Ideas Take Shape.",
+  title: {
+    absolute: "UTY Growpath Expo Season 4 – Pameran & Kewirausahaan Mahasiswa UTY",
+  },
+  description:
+    "UTY Growpath Expo Season 4 (Vistara Navakarya): pameran tenant, open talent, workshop, kompetisi bisnis, dan kolaborasi kreatif mahasiswa Universitas Teknologi Yogyakarta.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 const eventCards = [
