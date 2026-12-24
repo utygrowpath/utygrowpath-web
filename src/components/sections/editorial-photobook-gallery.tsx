@@ -136,7 +136,7 @@ export function EditorialPhotobookGallery() {
       body.style.width = previousBodyStyles.width;
       body.style.overflow = previousBodyStyles.overflow;
       html.style.overflow = previousHtmlOverflow;
-      window.scrollTo(0, scrollY);
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [isLightboxOpen]);
 
