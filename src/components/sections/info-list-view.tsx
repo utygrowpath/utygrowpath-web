@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 
 import { SmoothImage } from "@/components/ui/smooth-image";
 import type { InfoPost } from "@/types/content";
@@ -9,7 +10,41 @@ interface InfoListViewProps {
   posts: InfoPost[];
 }
 
+const INFO_LIST_POSITION_KEY = "info-list-scroll-position";
+
 export function InfoListView({ posts }: InfoListViewProps) {
+  useEffect(() => {
+    let frame = 0;
+
+    try {
+      const savedScrollY = sessionStorage.getItem(INFO_LIST_POSITION_KEY);
+      if (savedScrollY === null) return;
+
+      const scrollY = Number(savedScrollY);
+      if (!Number.isFinite(scrollY) || scrollY < 0) {
+        sessionStorage.removeItem(INFO_LIST_POSITION_KEY);
+        return;
+      }
+
+      frame = requestAnimationFrame(() => {
+        window.scrollTo({ top: scrollY, behavior: "instant" });
+        sessionStorage.removeItem(INFO_LIST_POSITION_KEY);
+      });
+    } catch {
+      // Storage is optional; navigation must still work when it is blocked.
+    }
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const rememberScrollPosition = () => {
+    try {
+      sessionStorage.setItem(INFO_LIST_POSITION_KEY, String(window.scrollY));
+    } catch {
+      // Storage is optional; navigation must still work when it is blocked.
+    }
+  };
+
   return (
     <div className="space-y-8">
       {/* Announcements List */}
@@ -37,7 +72,7 @@ export function InfoListView({ posts }: InfoListViewProps) {
             {/* Right Information Content */}
               <div className="min-w-0 flex-1 space-y-3">
               <h2 className="text-xl font-bold leading-snug tracking-tight text-[#2b4869] transition-colors group-hover:text-[#8d493a] sm:text-2xl">
-                <Link href={`/info/${post.slug}`}>
+                <Link href={`/info/${post.slug}`} onClick={rememberScrollPosition}>
                   {post.title}
                 </Link>
               </h2>
@@ -49,6 +84,7 @@ export function InfoListView({ posts }: InfoListViewProps) {
               <div className="pt-2">
                 <Link
                   href={`/info/${post.slug}`}
+                  onClick={rememberScrollPosition}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#2b4869] px-5 py-2.5 text-xs font-semibold tracking-wide text-white shadow-xs transition-all hover:bg-[#1e344c] hover:shadow-md hover:shadow-[#2b4869]/25 sm:text-sm"
                 >
                   Read More

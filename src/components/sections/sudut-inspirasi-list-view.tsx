@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { SmoothImage } from "@/components/ui/smooth-image";
 import type { InspirationPost } from "@/types/content";
@@ -11,10 +11,88 @@ interface SudutInspirasiListViewProps {
   posts: InspirationPost[];
 }
 
+const LIST_POSITION_KEY = "sudut-inspirasi-list-position";
+
+function clearSavedListPosition() {
+  try {
+    sessionStorage.removeItem(LIST_POSITION_KEY);
+  } catch {
+    // Storage is optional; navigation must still work when it is blocked.
+  }
+}
+
 export function SudutInspirasiListView({ posts }: SudutInspirasiListViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [restoreVersion, setRestoreVersion] = useState(0);
+  const pendingRestore = useRef<{
+    category: string;
+    page: number;
+    scrollY: number;
+  } | null>(null);
   const itemsPerPage = 5;
+
+  useEffect(() => {
+    try {
+      const savedPosition = sessionStorage.getItem(LIST_POSITION_KEY);
+      if (!savedPosition) return;
+
+      const position = JSON.parse(savedPosition) as {
+        category?: unknown;
+        page?: unknown;
+        scrollY?: unknown;
+      };
+
+      if (
+        typeof position.category !== "string" ||
+        typeof position.page !== "number" ||
+        !Number.isInteger(position.page) ||
+        typeof position.scrollY !== "number" ||
+        !Number.isFinite(position.scrollY)
+      ) {
+        clearSavedListPosition();
+        return;
+      }
+
+      const frame = requestAnimationFrame(() => {
+        pendingRestore.current = {
+          category: position.category as string,
+          page: position.page as number,
+          scrollY: position.scrollY as number,
+        };
+        setSelectedCategory(position.category as string);
+        setCurrentPage(position.page as number);
+        setRestoreVersion((version) => version + 1);
+      });
+      return () => cancelAnimationFrame(frame);
+    } catch {
+      clearSavedListPosition();
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    const position = pendingRestore.current;
+    if (!position) return;
+
+    pendingRestore.current = null;
+    window.scrollTo({ top: position.scrollY, behavior: "instant" });
+    clearSavedListPosition();
+  }, [selectedCategory, currentPage, restoreVersion]);
+
+  const rememberListPosition = () => {
+    try {
+      sessionStorage.setItem(
+        LIST_POSITION_KEY,
+        JSON.stringify({
+          category: selectedCategory,
+          page: currentPage,
+          scrollY: window.scrollY,
+        }),
+      );
+    } catch {
+      // Navigasi tetap berjalan jika storage browser tidak tersedia.
+    }
+  };
 
   // Urutkan terbaru dulu: S4 (2026) → S3 (2025) → S2 (2024)
   const orderedPosts = [...posts].sort(
@@ -107,6 +185,7 @@ export function SudutInspirasiListView({ posts }: SudutInspirasiListViewProps) {
             {/* Story Thumbnail Poster – full edge-to-edge without padding */}
             <Link
               href={`/sudut-inspirasi/${post.slug}`}
+              onClick={rememberListPosition}
               className="relative block w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-auto md:w-64 lg:w-72 md:self-stretch shrink-0 overflow-hidden bg-[#f8e9c9]/30 border-b border-[#eadbbd]/60 md:border-b-0 md:border-r"
             >
               <SmoothImage
@@ -124,7 +203,9 @@ export function SudutInspirasiListView({ posts }: SudutInspirasiListViewProps) {
             {/* Story Details */}
             <div className="flex min-w-0 flex-1 flex-col justify-center p-6 sm:p-8 space-y-3">
               <h2 className="text-xl font-bold leading-snug tracking-tight text-[#2b4869] transition-colors group-hover:text-[#8d493a] sm:text-2xl">
-                <Link href={`/sudut-inspirasi/${post.slug}`}>{post.title}</Link>
+                <Link href={`/sudut-inspirasi/${post.slug}`} onClick={rememberListPosition}>
+                  {post.title}
+                </Link>
               </h2>
 
               {/* Author & Date metadata */}
@@ -168,6 +249,7 @@ export function SudutInspirasiListView({ posts }: SudutInspirasiListViewProps) {
               <div className="pt-2">
                 <Link
                   href={`/sudut-inspirasi/${post.slug}`}
+                  onClick={rememberListPosition}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#2b4869] px-5 py-2.5 text-xs font-semibold tracking-wide text-white shadow-xs transition-all hover:bg-[#1e344c] hover:shadow-md hover:shadow-[#2b4869]/25 sm:text-sm"
                 >
                   Read More
