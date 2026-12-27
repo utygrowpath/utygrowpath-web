@@ -171,7 +171,7 @@ export default function KontakPage() {
                   <ContactIcon type="address" />
                 </span>
                 <div>
-                  <h3 className="text-xs font-bold tracking-wider text-[#ed8b36] uppercase">ADDRESS</h3>
+                  <h3 className="text-xs font-bold tracking-wider text-[#ed8b36] uppercase">alamat</h3>
                   <p className="mt-1 text-sm leading-6 font-normal text-[#2b4869]">{siteConfig.address}</p>
                 </div>
               </article>
