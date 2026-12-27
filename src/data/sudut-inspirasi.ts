@@ -328,6 +328,53 @@ export const inspirationPosts: InspirationPost[] = [
     ],
   },
   {
+    slug: "growtell-s4-episode-8-kharisma-lusnaini-creative-event",
+    title:
+      "Dari Balik Layar Creative Event hingga Moderator Talkshow: Cerita Seru Kharisma di Growpath Session 3",
+    author: "utygrowpath",
+    category: "Kreatif & Desain",
+    date: "2026-12-23",
+    image: "/images/2026/sudut-inspirasi/s4/grow-eps8-cover.webp",
+    productImage: "/images/2026/sudut-inspirasi/s4/isi-eps8-1.webp",
+    excerpt:
+      "Kharisma Lusnaini, mahasiswa Ilmu Komunikasi UTY angkatan 2024, berbagi pengalaman merancang acara di divisi Creative Event hingga menjadi moderator talkshow “From Idea to Investment” di Growpath Session 3.",
+    body: [
+      "Halo Sobat UTY! Kenalin, aku Kharisma Lusnaini dari Ilmu Komunikasi angkatan 2024. Sebelumnya, aku pernah terjun langsung jadi bagian dari Growpath Session 3. Di sini aku mau cerita serunya pengalaman di balik layar event kampus paling hype buat mahasiswa wirausaha!",
+    ],
+    subsections: [
+      {
+        heading: "Merancang Growpath dari Balik Layar",
+        content:
+          "Di Growpath Session 3 kemarin, aku masuk ke divisi Creative Event. Saat pra-acara, tugasku mulai dari merancang konsep acara, mencari talent, sampai berburu guest star biar panggung Growpath makin pecah dan berkesan.",
+      },
+      {
+        heading: "Menjadi Moderator Talkshow “From Idea to Investment”",
+        content:
+          "Nggak cuma di balik layar, pas hari-H aku juga dapet kesempatan seru buat jadi moderator talkshow “From Idea to Investment”. Ngobrol langsung bareng narasumber yang expert di bidangnya bikin wawasan soal bisnis makin kebuka lebar!",
+      },
+      {
+        heading: "Konsep Acara yang Mengundang Audiens",
+        content:
+          "Menurutku, apa sih yang bikin Growpath beda dari expo lain? Konsep acaranya! Semua dikemas dengan rapi sehingga audiens tertarik datang secara alami lewat berbagai show yang seru tanpa perlu ada paksaan atau pengumuman kaku.",
+      },
+      {
+        heading: "Lebih dari Sekadar Expo Produk",
+        content:
+          "Jadi, kalau kamu datang ke Growpath Expo, kamu nggak cuma bisa lihat-lihat atau beli produk aja. Di Hari ke-1 ada talkshow penuh insight baru buat modal mikir bisnis, dan di Hari ke-2 ada berbagai penampilan yang pas banget buat refreshing buat kamu yang lagi burn out!",
+      },
+      {
+        heading: "Harapan untuk Growpath Expo Session 4",
+        content:
+          "Buat Growpath Expo Session 4 nanti, yang paling aku tunggu-tunggu pastinya ragam produk dan jajanan unik dari mahasiswa UTY maupun tenant luar, karena aku emang suka jajan! Harapanku, tahun ini makin pecah, substansi bisnisnya makin kuat, talkshow-nya makin berbobot, dan persiapan panitia dilancarkan sampai hari-H.",
+      },
+      {
+        heading: "Pesan untuk Sobat UTY",
+        content:
+          "Jangan sampai lewatkan Growpath Expo Session 4 bulan Januari nanti! Dijamin bakal lebih seru dari tahun sebelumnya, banyak jajanan yang siap ganjal perutmu, dan pastinya segudang insight baru yang sayang banget kalau dilewatkan.\n\nSee you at Growpath Expo Session 4!",
+      },
+    ],
+  },
+  {
     slug: "feys-kitchen-gluten-free-healthy",
     title: "Discover Fey's Kitchen – Your Gluten-Free & Healthy",
     author: "utygrowpath",
