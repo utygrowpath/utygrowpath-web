@@ -6,6 +6,7 @@ import { SectionAnimationsGsap } from "@/components/sections/section-animations-
 import { SmoothImage } from "@/components/ui/smooth-image";
 import { pendaftaranUmum } from "@/data/pendaftaran-umum";
 import { siteConfig } from "@/config/site";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 const season4 = `/images/${siteConfig.year}/season4`;
 
@@ -16,6 +17,11 @@ const instagramHandle =
 export const metadata: Metadata = {
   title: "Pendaftaran Tenant Umum",
   description: `Pendaftaran tenant umum ${siteConfig.name}: kategori, syarat, timeline, HTM, dan kontak panitia.`,
+  ...createPageSeoMetadata({
+    path: "/pendaftaran/umum",
+    title: "Pendaftaran Tenant Umum",
+    description: `Pendaftaran tenant umum ${siteConfig.name}: kategori, syarat, timeline, HTM, dan kontak panitia.`,
+  }),
 };
 
 export default function PendaftaranUmumPage() {

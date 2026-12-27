@@ -7,6 +7,7 @@ import { SectionAnimationsGsap } from "@/components/sections/section-animations-
 import { SmoothImage } from "@/components/ui/smooth-image";
 import { pendaftaranMahasiswa } from "@/data/pendaftaran-mahasiswa";
 import { siteConfig } from "@/config/site";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 const season4 = `/images/${siteConfig.year}/season4`;
 
@@ -17,6 +18,11 @@ const instagramHandle =
 export const metadata: Metadata = {
   title: "Pendaftaran Tenant KWU/Mahasiswa",
   description: `Pendaftaran tenant mahasiswa Kewirausahaan ${siteConfig.name}: syarat, kategori, timeline, HTM gratis, dan kontak panitia.`,
+  ...createPageSeoMetadata({
+    path: "/pendaftaran/mahasiswa",
+    title: "Pendaftaran Tenant KWU/Mahasiswa",
+    description: `Pendaftaran tenant mahasiswa Kewirausahaan ${siteConfig.name}: syarat, kategori, timeline, HTM gratis, dan kontak panitia.`,
+  }),
 };
 
 export default function PendaftaranMahasiswaPage() {

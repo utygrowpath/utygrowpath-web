@@ -10,6 +10,7 @@ import {
   getInspirationPostBySlug,
   inspirationPosts,
 } from "@/data/sudut-inspirasi";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -29,7 +30,17 @@ export async function generateMetadata({
     return { title: "Artikel tidak ditemukan" };
   }
 
-  return { title: post.title, description: post.excerpt };
+  return {
+    title: post.title,
+    description: post.excerpt,
+    ...createPageSeoMetadata({
+      path: `/sudut-inspirasi/${post.slug}`,
+      title: post.title,
+      description: post.excerpt,
+      image: post.image,
+      type: "article",
+    }),
+  };
 }
 
 export default function SudutInspirasiDetailPage({ params }: PageProps) {

@@ -29,7 +29,7 @@ export const pendaftaranMahasiswa: Pendaftaran = {
   timeline: [
     { date: "7 Desember 2026", label: "Pembukaan Pendaftaran" },
     { date: "12 Desember 2026", label: "Penutupan Pendaftaran" },
-    { date: "7 – 8 Januari 2026", label: "Sesi Penjualan" },
+    { date: "7 – 8 Januari 2027", label: "Sesi Penjualan" },
   ],
   htm: "FREE!",
 };

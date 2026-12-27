@@ -5,11 +5,18 @@ import { Container } from "@/components/layout/container";
 import { OurTeamView } from "@/components/sections/our-team-view";
 import { SectionAnimations } from "@/components/sections/section-animations";
 import { committee } from "@/data/panitia";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = {
   title: "Meet This Team",
   description:
     "Kenali tim dan kepengurusan di balik suksesnya perhelatan UTY Growpath Expo Season 4.",
+  ...createPageSeoMetadata({
+    path: "/tim-kami",
+    title: "Meet This Team",
+    description:
+      "Kenali tim dan kepengurusan di balik suksesnya perhelatan UTY Growpath Expo Season 4.",
+  }),
 };
 
 export default function TimKamiPage() {

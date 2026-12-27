@@ -5,11 +5,18 @@ import { Container } from "@/components/layout/container";
 import { InfoListView } from "@/components/sections/info-list-view";
 import { SectionAnimations } from "@/components/sections/section-animations";
 import { infoPosts } from "@/data/info";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = {
   title: "Informasi",
   description:
     "Informasi dan pengumuman resmi seputar UTY Growpath Expo Season 4.",
+  ...createPageSeoMetadata({
+    path: "/info",
+    title: "Informasi",
+    description:
+      "Informasi dan pengumuman resmi seputar UTY Growpath Expo Season 4.",
+  }),
 };
 
 export default function InfoPage() {

@@ -5,11 +5,18 @@ import { Container } from "@/components/layout/container";
 import { SectionAnimations } from "@/components/sections/section-animations";
 import { SudutInspirasiListView } from "@/components/sections/sudut-inspirasi-list-view";
 import { inspirationPosts } from "@/data/sudut-inspirasi";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = {
   title: "Sudut Inspirasi",
   description:
     "Kumpulan cerita perjalanan bisnis, inovasi, dan kisah inspiratif tenant UTY Growpath Expo Season 4.",
+  ...createPageSeoMetadata({
+    path: "/sudut-inspirasi",
+    title: "Sudut Inspirasi",
+    description:
+      "Kumpulan cerita perjalanan bisnis, inovasi, dan kisah inspiratif tenant UTY Growpath Expo Season 4.",
+  }),
 };
 
 export default function SudutInspirasiPage() {

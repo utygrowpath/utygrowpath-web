@@ -8,6 +8,7 @@ import { DenahViewer } from "@/components/sections/denah-viewer";
 import { RundownTimeline } from "@/components/sections/rundown-timeline";
 import { SmoothImage } from "@/components/ui/smooth-image";
 import { getInfoPostBySlug, infoPosts } from "@/data/info";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -27,7 +28,17 @@ export async function generateMetadata({
     return { title: "Pengumuman tidak ditemukan" };
   }
 
-  return { title: post.title, description: post.excerpt };
+  return {
+    title: post.title,
+    description: post.excerpt,
+    ...createPageSeoMetadata({
+      path: `/info/${post.slug}`,
+      title: post.title,
+      description: post.excerpt,
+      image: post.heroImage ?? post.image,
+      type: "article",
+    }),
+  };
 }
 
 export default async function InfoDetailPage({ params }: PageProps) {

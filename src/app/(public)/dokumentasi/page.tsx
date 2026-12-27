@@ -5,12 +5,18 @@ import { Container } from "@/components/layout/container";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
 import { EditorialPhotobookGallery } from "@/components/sections/editorial-photobook-gallery";
 import { siteConfig } from "@/config/site";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 const season4 = `/images/${siteConfig.year}/season4`;
 
 export const metadata: Metadata = {
   title: "Dokumentasi",
   description: `Koleksi foto dan momen perjalanan ${siteConfig.name}.`,
+  ...createPageSeoMetadata({
+    path: "/dokumentasi",
+    title: "Dokumentasi",
+    description: `Koleksi foto dan momen perjalanan ${siteConfig.name}.`,
+  }),
 };
 
 export default function DokumentasiPage() {
