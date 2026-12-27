@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/container";
 import { SectionAnimations } from "@/components/sections/section-animations";
 import { SmoothImage } from "@/components/ui/smooth-image";
 import { siteConfig } from "@/config/site";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 const socialLinks: { label: string; href: string }[] = [
   { label: "Instagram", href: siteConfig.socials.instagram },
@@ -60,6 +61,11 @@ function SocialMark({ label }: { label: string }) {
 export const metadata: Metadata = {
   title: "Kontak",
   description: "Hubungi tim UTY Growpath Expo untuk bertanya dan mendapatkan bantuan.",
+  ...createPageSeoMetadata({
+    path: "/kontak",
+    title: "Kontak",
+    description: "Hubungi tim UTY Growpath Expo untuk bertanya dan mendapatkan bantuan.",
+  }),
 };
 
 export default function KontakPage() {

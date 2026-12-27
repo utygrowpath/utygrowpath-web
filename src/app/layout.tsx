@@ -51,33 +51,6 @@ const jsonLd = {
       },
       sameAs: Object.values(siteConfig.socials).filter(Boolean),
     },
-    {
-      "@type": "Event",
-      "@id": `${baseUrl}/#event`,
-      name: "UTY Growpath Expo Season 4 – Vistara Navakarya",
-      description:
-        "Ajang pameran kewirausahaan, kompetisi bisnis, open talent, workshop, dan kolaborasi kreatif mahasiswa Universitas Teknologi Yogyakarta.",
-      url: baseUrl,
-      image: [ogImageUrl],
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      eventStatus: "https://schema.org/EventScheduled",
-      location: {
-        "@type": "Place",
-        name: "Kampus 1 Universitas Teknologi Yogyakarta",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress:
-            "Jl. Siliwangi Jl. Jombor Lor, Mlati Krajan, Sendangadi, Kec. Mlati",
-          addressLocality: "Sleman",
-          addressRegion: "DI Yogyakarta",
-          postalCode: "55284",
-          addressCountry: "ID",
-        },
-      },
-      organizer: {
-        "@id": `${baseUrl}/#organization`,
-      },
-    },
   ],
 };
 
@@ -97,16 +70,9 @@ export const metadata: Metadata = {
     "Universitas Teknologi Yogyakarta",
   ],
   metadataBase: new URL(siteConfig.url),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    type: "website",
     locale: "id_ID",
-    url: baseUrl,
     siteName: "UTY Growpath Expo",
-    title: "UTY Growpath Expo Season 4 – Vistara Navakarya",
-    description: siteConfig.description,
     images: [
       {
         url: ogImageUrl,
@@ -118,8 +84,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "UTY Growpath Expo Season 4 – Vistara Navakarya",
-    description: siteConfig.description,
     images: [ogImageUrl],
   },
   robots: {

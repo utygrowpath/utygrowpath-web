@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/pendaftaran/umum`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/eksplor-venue`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/kontak`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/our-team`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/tim-kami`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 
   const infoRoutes: MetadataRoute.Sitemap = infoPosts.map((post) => ({

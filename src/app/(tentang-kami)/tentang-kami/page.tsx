@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/container";
 import { SectionAnimationsGsap } from "@/components/sections/section-animations-gsap";
 import { SmoothImage } from "@/components/ui/smooth-image";
 import { siteConfig } from "@/config/site";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 const seasonStories = [
   {
@@ -55,6 +56,11 @@ const seasonStories = [
 export const metadata: Metadata = {
   title: "Tentang Kami",
   description: `Kenali cerita, perjalanan, dan semangat ${siteConfig.name}.`,
+  ...createPageSeoMetadata({
+    path: "/tentang-kami",
+    title: "Tentang Kami",
+    description: `Kenali cerita, perjalanan, dan semangat ${siteConfig.name}.`,
+  }),
 };
 
 export default function TentangKamiPage() {

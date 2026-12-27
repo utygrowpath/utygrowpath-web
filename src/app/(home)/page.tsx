@@ -12,6 +12,8 @@ import { OpenTalentSection } from "@/components/sections/open-talent-section";
 import { EventCardsCarousel } from "@/components/sections/event-cards-carousel";
 import { SmoothImage } from "@/components/ui/smooth-image";
 import { YouTubeClickToLoad } from "@/components/ui/youtube-click-to-load";
+import { siteConfig } from "@/config/site";
+import { createPageSeoMetadata } from "@/lib/seo-metadata";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 const season4 = "/images/2026/season4";
@@ -19,12 +21,48 @@ const youtubeVideoId = "aiJf-bpl8HY";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "UTY Growpath Expo Season 4 – Pameran & Kewirausahaan Mahasiswa UTY",
+    absolute: "UTY Growpath Expo Season 4 | Pameran & Kewirausahaan Mahasiswa UTY",
   },
   description:
     "UTY Growpath Expo Season 4 (Vistara Navakarya): pameran tenant, open talent, workshop, kompetisi bisnis, dan kolaborasi kreatif mahasiswa Universitas Teknologi Yogyakarta.",
-  alternates: {
-    canonical: "/",
+  ...createPageSeoMetadata({
+    path: "/",
+    title: "UTY Growpath Expo Season 4 | Pameran & Kewirausahaan Mahasiswa UTY",
+    description:
+      "UTY Growpath Expo Season 4 (Vistara Navakarya): pameran tenant, open talent, workshop, kompetisi bisnis, dan kolaborasi kreatif mahasiswa Universitas Teknologi Yogyakarta.",
+  }),
+};
+
+const eventJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "@id": `${siteConfig.url.replace(/\/$/, "")}/#event`,
+  name: "UTY Growpath Expo Season 4 – Vistara Navakarya",
+  description:
+    "Ajang pameran kewirausahaan, kompetisi bisnis, open talent, workshop, dan kolaborasi kreatif mahasiswa Universitas Teknologi Yogyakarta.",
+  url: siteConfig.url,
+  startDate: "2027-01-07",
+  endDate: "2027-01-08",
+  image: [
+    `${siteConfig.url.replace(/\/$/, "")}/images/2026/season4/logo/gowpaths4.png`,
+  ],
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: {
+    "@type": "Place",
+    name: "Kampus 1 Universitas Teknologi Yogyakarta",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress:
+        "Jl. Siliwangi Jl. Jombor Lor, Mlati Krajan, Sendangadi, Kec. Mlati",
+      addressLocality: "Sleman",
+      addressRegion: "DI Yogyakarta",
+      postalCode: "55284",
+      addressCountry: "ID",
+    },
+  },
+  organizer: {
+    "@id": `${siteConfig.url.replace(/\/$/, "")}/#organization`,
   },
 };
 
@@ -112,6 +150,10 @@ const competitionsData: CompetitionItem[] = [
 export default function HomePage() {
   return (
     <div data-section-animations data-animation-profile="vistara" className={`${poppins.className} overflow-hidden bg-[#fff9f0] text-[#30302f]`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+      />
       <SectionAnimationsGsap />
       <section className="relative bg-[#fff9f0]">
         <div
