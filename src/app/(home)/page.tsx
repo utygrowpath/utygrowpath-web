@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
@@ -215,7 +215,7 @@ export default function HomePage() {
               Satu ruang untuk banyak kemungkinan.
             </h2>
             <p className="mt-5 leading-7 text-[#625b54]">
-              UTY Growpath Expo mempertemukan mahasiswa, komunitas, dan pelaku usaha dalam suasana yang merayakan ide serta karya. Season 4 membawa semangat baru: berakar pada keberagaman Nusantara, terbuka pada kolaborasi, dan berani membentuk masa depan.
+              UTY Growpath Expo mempertemukan mahasiswa, komunitas, dan pelaku usaha dalam suasana yang merayakan ide serta karya. Season 4 membawa semangat baru, berakar pada keberagaman Nusantara, terbuka pada kolaborasi, dan berani membentuk masa depan.
             </p>
             <div className="mt-7">
               <Link

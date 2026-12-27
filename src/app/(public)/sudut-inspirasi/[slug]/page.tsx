@@ -202,7 +202,9 @@ async function SudutInspirasiDetailContent({ params }: PageProps) {
             if (!singleImg) return null;
 
             const sourceAspectRatio =
-              post.slug === "growtell-s4-episode-5-tim-mortara-mortar-ramah-lingkungan"
+              post.slug === "growtell-s4-episode-8-kharisma-lusnaini-creative-event"
+                ? "aspect-[6024/4024]"
+                : post.slug === "growtell-s4-episode-5-tim-mortara-mortar-ramah-lingkungan"
                 ? "aspect-[907/688]"
                 : post.slug === "growtell-s4-episode-6-darma-shoesgap-laundry" ||
                     post.slug === "growtell-s4-episode-7-fadly-maulana-garda-tech"
