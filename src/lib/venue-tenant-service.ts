@@ -56,6 +56,13 @@ export function getTenantItemListHeading(category?: string | null): string {
   return "Daftar Produk & Harga";
 }
 
+export function getTenantItemsLoadingText(category?: string | null): string {
+  const normalized = (category ?? "").trim().toLowerCase();
+  if (normalized === "kuliner") return "Memuat daftar menu...";
+  if (normalized === "jasa") return "Memuat daftar layanan...";
+  return "Memuat daftar produk...";
+}
+
 export function getTenantEmptyItemsText(category?: string | null): string {
   const normalized = (category ?? "").trim().toLowerCase();
   if (normalized === "kuliner") {
@@ -69,6 +76,7 @@ export function getTenantEmptyItemsText(category?: string | null): string {
 
 export interface FetchSignalOptions {
   signal?: AbortSignal;
+  bypassCache?: boolean;
 }
 
 async function parseErrorMessage(
@@ -92,13 +100,13 @@ async function parseErrorMessage(
 export async function fetchVenueTenants(
   options: FetchSignalOptions = {},
 ): Promise<VenueTenantsPayload> {
-  const { signal } = options;
+  const { signal, bypassCache = false } = options;
 
   const response = await fetch("/api/venue-tenants", {
     method: "GET",
     headers: { Accept: "application/json" },
     signal,
-    cache: "no-store",
+    cache: bypassCache ? "reload" : "default",
   });
 
   if (!response.ok) {
@@ -126,7 +134,7 @@ export async function fetchVenueTenantProducts(
   tenantId: string,
   options: FetchSignalOptions = {},
 ): Promise<TenantMenuItem[]> {
-  const { signal } = options;
+  const { signal, bypassCache = false } = options;
 
   const response = await fetch(
     `/api/venue-tenants/${encodeURIComponent(tenantId)}/products`,
@@ -134,7 +142,7 @@ export async function fetchVenueTenantProducts(
       method: "GET",
       headers: { Accept: "application/json" },
       signal,
-      cache: "no-store",
+      cache: bypassCache ? "reload" : "default",
     },
   );
 
