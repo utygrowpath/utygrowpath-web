@@ -143,7 +143,7 @@ async function fetchFromCashflow<T>(path: string): Promise<T> {
         Accept: "application/json",
         "x-api-key": apiKey,
       },
-      cache: "no-store",
+      next: { revalidate: 15 },
       signal: AbortSignal.timeout(10000),
     });
   } catch (error) {

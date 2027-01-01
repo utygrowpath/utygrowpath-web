@@ -6,7 +6,11 @@ import {
 export async function GET() {
   try {
     const payload = await fetchActiveVenueTenantsFromCashflow();
-    return Response.json(payload);
+    return Response.json(payload, {
+      headers: {
+        "Cache-Control": "public, s-maxage=15, stale-while-revalidate=30",
+      },
+    });
   } catch (error) {
     if (error instanceof CashflowApiError) {
       return Response.json(

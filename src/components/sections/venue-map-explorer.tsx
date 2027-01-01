@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import Link, { useLinkStatus } from "next/link";
+import { CenteredLoader, LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   getVenueMapConfig,
   VENUE_MAP_HEIGHT,
@@ -16,6 +18,7 @@ import {
   formatRupiah,
   getTenantEmptyItemsText,
   getTenantItemListHeading,
+  getTenantItemsLoadingText,
   type TenantMenuItem,
   type VenueTenant,
 } from "@/lib/venue-tenant-service";
@@ -30,8 +33,206 @@ type TenantProductEntry = {
 const MIN_SCALE = 1;
 const MAX_SCALE = 5.5;
 
+const clampScale = (val: number) => Math.min(Math.max(val, MIN_SCALE), MAX_SCALE);
+
+/**
+ * Layer 1 (Statis & Memoized): Gambar vektor peta utama dipisahkan dari SVG interaktif
+ * agar klik booth, filter, maupun buka/tutup Bottom Sheet tidak pernah memicu repaint peta.
+ */
+const VenueStaticBaseMap = memo(function VenueStaticBaseMap({
+  svgPath,
+  isLoaded,
+  onLoaded,
+}: {
+  svgPath: string;
+  isLoaded: boolean;
+  onLoaded: (src: string) => void;
+}) {
+  return (
+    <Image
+      src={svgPath}
+      alt="Denah Interaktif UTY Growpath Expo Season 4"
+      fill
+      unoptimized
+      priority
+      sizes="100vw"
+      draggable={false}
+      onLoad={() => onLoaded(svgPath)}
+      onError={() => onLoaded(svgPath)}
+      className={`pointer-events-none select-none object-contain transition-opacity duration-300 motion-reduce:transition-none ${
+        isLoaded ? "opacity-100" : "opacity-0"
+      }`}
+    />
+  );
+});
+
+/**
+ * Ikon tombol Kembali: berubah menjadi spinner saat navigasi masih diproses.
+ * Harus dirender di dalam <Link> agar useLinkStatus membaca status pending.
+ */
+function BackLinkIcon() {
+  const { pending } = useLinkStatus();
+  if (pending) {
+    return <LoadingSpinner size="sm" />;
+  }
+  return (
+    <svg
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+  );
+}
+
+/**
+ * Layer 2 (Memoized + Event Delegation): Hanya berisi hitbox transparan & highlight aktif.
+ */
+const VenueSpotsOverlay = memo(function VenueSpotsOverlay({
+  spots,
+  spotById,
+  tenantByBooth,
+  activeCategory,
+  selectedSpotId,
+  onSelectSpot,
+}: {
+  spots: VenueSpot[];
+  spotById: Map<string, VenueSpot>;
+  tenantByBooth: Map<number, VenueTenant>;
+  activeCategory: VenueZoneCategory | "all";
+  selectedSpotId: string | null;
+  onSelectSpot: (spot: VenueSpot) => void;
+}) {
+  const handleSvgClick = useCallback(
+    (e: React.MouseEvent<SVGSVGElement>) => {
+      const target = (e.target as Element | null)?.closest("[data-spot-id]");
+      const id = target?.getAttribute("data-spot-id");
+      if (!id) return;
+      const spot = spotById.get(id);
+      if (spot) onSelectSpot(spot);
+    },
+    [spotById, onSelectSpot],
+  );
+
+  const handleSvgKeyDown = useCallback(
+    (e: React.KeyboardEvent<SVGSVGElement>) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const target = (e.target as Element | null)?.closest("[data-spot-id]");
+      const id = target?.getAttribute("data-spot-id");
+      if (!id) return;
+      const spot = spotById.get(id);
+      if (spot) {
+        e.preventDefault();
+        onSelectSpot(spot);
+      }
+    },
+    [spotById, onSelectSpot],
+  );
+
+  return (
+    <svg
+      viewBox={`0 0 ${VENUE_MAP_WIDTH} ${VENUE_MAP_HEIGHT}`}
+      preserveAspectRatio="xMidYMid meet"
+      onClick={handleSvgClick}
+      onKeyDown={handleSvgKeyDown}
+      className="absolute inset-0 h-full w-full"
+    >
+      {spots.map((spot) => {
+        const isSelected = selectedSpotId === spot.id;
+        const isFilteredOut =
+          activeCategory !== "all" && spot.category !== activeCategory;
+        const isHighlightedCategory =
+          activeCategory !== "all" && spot.category === activeCategory;
+        const tenant =
+          spot.isKwuTenant && spot.boothNumber !== undefined
+            ? tenantByBooth.get(spot.boothNumber)
+            : undefined;
+
+        const ariaLabel = tenant
+          ? `${spot.title}, ${tenant.tenantName}${tenant.category?.trim() ? `, ${tenant.category}` : ""}`
+          : spot.title;
+
+        return (
+          <g
+            key={spot.id}
+            data-spot-id={spot.id}
+            role="button"
+            tabIndex={0}
+            aria-label={ariaLabel}
+            className="cursor-pointer focus:outline-none"
+          >
+            {isFilteredOut && (
+              <rect
+                x={spot.x - 2}
+                y={spot.y - 2}
+                width={spot.w + 4}
+                height={spot.h + 4}
+                rx={spot.rx ?? 14}
+                fill="rgba(255, 249, 240, 0.78)"
+              />
+            )}
+
+            {isHighlightedCategory && !isSelected && (
+              <rect
+                x={spot.x - 4}
+                y={spot.y - 4}
+                width={spot.w + 8}
+                height={spot.h + 8}
+                rx={(spot.rx ?? 14) + 3}
+                fill="rgba(255, 255, 255, 0.14)"
+                stroke="#1F3654"
+                strokeWidth="8"
+              />
+            )}
+
+            {isSelected && (
+              <>
+                <rect
+                  x={spot.x - 10}
+                  y={spot.y - 10}
+                  width={spot.w + 20}
+                  height={spot.h + 20}
+                  rx={(spot.rx ?? 14) + 6}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="14"
+                />
+                <rect
+                  x={spot.x - 10}
+                  y={spot.y - 10}
+                  width={spot.w + 20}
+                  height={spot.h + 20}
+                  rx={(spot.rx ?? 14) + 6}
+                  fill="rgba(31, 54, 84, 0.12)"
+                  stroke="#1F3654"
+                  strokeWidth="9"
+                />
+              </>
+            )}
+
+            <rect
+              x={spot.x}
+              y={spot.y}
+              width={spot.w}
+              height={spot.h}
+              rx={spot.rx ?? 14}
+              fill="transparent"
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
+});
+
 export function VenueMapExplorer() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const transformRef = useRef({ scale: 1, x: 0, y: 0 });
 
   // Hari aktif dikendalikan penuh dari response API (sisi admin)
   const [activeDay, setActiveDay] = useState<VenueDay>(1);
@@ -47,9 +248,14 @@ export function VenueMapExplorer() {
     Record<string, TenantProductEntry>
   >({});
 
-  // Map transform state (atomik agar pan, zoom, dan reset selalu sinkron)
-  const [viewTransform, setViewTransform] = useState({ scale: 1, x: 0, y: 0 });
+  // State dragging hanya untuk kursor di desktop; transform pan/zoom dijalankan langsung via DOM ref (0 re-render)
   const [isDragging, setIsDragging] = useState(false);
+
+  // Menyimpan src gambar denah yang sudah selesai dimuat (spinner tampil selama belum cocok)
+  const [loadedMapSrc, setLoadedMapSrc] = useState<string | null>(null);
+  const handleMapLoaded = useCallback((src: string) => {
+    setLoadedMapSrc(src);
+  }, []);
 
   // Interactive UI states
   const [searchQuery, setSearchQuery] = useState("");
@@ -72,6 +278,7 @@ export function VenueMapExplorer() {
   const didDragRef = useRef(false);
 
   const mapConfig = useMemo(() => getVenueMapConfig(activeDay), [activeDay]);
+  const isMapLoaded = loadedMapSrc === mapConfig.svgPath;
 
   // Fetch seluruh data tenant sekaligus saat halaman dibuka
   useEffect(() => {
@@ -84,6 +291,7 @@ export function VenueMapExplorer() {
       try {
         const payload = await fetchVenueTenants({
           signal: controller.signal,
+          bypassCache: retryTick > 0,
         });
 
         if (controller.signal.aborted) return;
@@ -111,6 +319,7 @@ export function VenueMapExplorer() {
   }, [retryTick]);
 
   const handleRetryFetch = useCallback(() => {
+    setFetchStatus("loading");
     setRetryTick((prev) => prev + 1);
   }, []);
 
@@ -123,9 +332,17 @@ export function VenueMapExplorer() {
     return map;
   }, [tenants]);
 
+  const spotById = useMemo(() => {
+    const map = new Map<string, VenueSpot>();
+    for (const spot of mapConfig.spots) {
+      map.set(spot.id, spot);
+    }
+    return map;
+  }, [mapConfig.spots]);
+
   const selectedSpot = useMemo(
-    () => mapConfig.spots.find((spot) => spot.id === selectedSpotId) ?? null,
-    [mapConfig.spots, selectedSpotId],
+    () => (selectedSpotId ? spotById.get(selectedSpotId) ?? null : null),
+    [spotById, selectedSpotId],
   );
 
   const selectedTenant = useMemo(() => {
@@ -210,55 +427,74 @@ export function VenueMapExplorer() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedSpotId, isSearchOpen]);
 
-  const clampScale = (val: number) => Math.min(Math.max(val, MIN_SCALE), MAX_SCALE);
+  const applyStageTransform = useCallback(
+    (next: { scale: number; x: number; y: number }, animate: boolean) => {
+      transformRef.current = next;
+      const el = stageRef.current;
+      if (!el) return;
+      el.style.transition = animate
+        ? "transform 200ms cubic-bezier(0.16, 1, 0.3, 1)"
+        : "none";
+      el.style.transform = `translate3d(${next.x}px, ${next.y}px, 0) scale(${next.scale})`;
+    },
+    [],
+  );
 
-  const zoomAtPoint = useCallback((delta: number, cx: number, cy: number) => {
-    setViewTransform((prev) => {
+  const zoomAtPoint = useCallback(
+    (delta: number, cx: number, cy: number, animate = true) => {
+      const prev = transformRef.current;
       const nextScale = clampScale(prev.scale + delta);
-      if (nextScale === prev.scale) return prev;
+      if (nextScale === prev.scale) return;
       const ratio = nextScale / prev.scale;
-      return {
-        scale: nextScale,
-        x: cx - (cx - prev.x) * ratio,
-        y: cy - (cy - prev.y) * ratio,
-      };
-    });
-  }, []);
+      applyStageTransform(
+        {
+          scale: nextScale,
+          x: cx - (cx - prev.x) * ratio,
+          y: cy - (cy - prev.y) * ratio,
+        },
+        animate,
+      );
+    },
+    [applyStageTransform],
+  );
 
   const zoomFromCenter = useCallback(
     (delta: number) => {
-      const container = containerRef.current;
-      if (!container) return;
-      const rect = container.getBoundingClientRect();
-      zoomAtPoint(delta, rect.width / 2, rect.height / 2);
+      const stage = stageRef.current;
+      if (!stage) return;
+      zoomAtPoint(delta, stage.offsetWidth / 2, stage.offsetHeight / 2, true);
     },
     [zoomAtPoint],
   );
 
   const focusToCoordinate = useCallback(
     (targetX: number, targetY: number, targetScale = 2.6) => {
-      const container = containerRef.current;
-      if (!container) return;
+      const stage = stageRef.current;
+      if (!stage) return;
 
-      const rect = container.getBoundingClientRect();
+      const stageW = stage.offsetWidth;
+      const stageH = stage.offsetHeight;
       const baseScale = Math.min(
-        rect.width / VENUE_MAP_WIDTH,
-        rect.height / VENUE_MAP_HEIGHT,
+        stageW / VENUE_MAP_WIDTH,
+        stageH / VENUE_MAP_HEIGHT,
       );
-      const offsetX = (rect.width - VENUE_MAP_WIDTH * baseScale) / 2;
-      const offsetY = (rect.height - VENUE_MAP_HEIGHT * baseScale) / 2;
+      const offsetX = (stageW - VENUE_MAP_WIDTH * baseScale) / 2;
+      const offsetY = (stageH - VENUE_MAP_HEIGHT * baseScale) / 2;
 
       const pxX = offsetX + targetX * baseScale;
       const pxY = offsetY + targetY * baseScale;
 
       const clamped = clampScale(targetScale);
-      setViewTransform({
-        scale: clamped,
-        x: rect.width / 2 - pxX * clamped,
-        y: rect.height / 2 - pxY * clamped,
-      });
+      applyStageTransform(
+        {
+          scale: clamped,
+          x: stageW / 2 - pxX * clamped,
+          y: stageH / 2 - pxY * clamped,
+        },
+        true,
+      );
     },
-    [],
+    [applyStageTransform],
   );
 
   const flyToSpot = useCallback(
@@ -271,8 +507,8 @@ export function VenueMapExplorer() {
 
   const resetToOverview = useCallback(() => {
     setSelectedSpotId(null);
-    setViewTransform({ scale: 1, x: 0, y: 0 });
-  }, []);
+    applyStageTransform({ scale: 1, x: 0, y: 0 }, true);
+  }, [applyStageTransform]);
 
   // Pencarian lintas zona denah, nomor booth, nama tenant, kategori, dan nama menu
   const searchResults = useMemo(() => {
@@ -308,29 +544,33 @@ export function VenueMapExplorer() {
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     didDragRef.current = false;
 
+    const current = transformRef.current;
     if (pointersRef.current.size === 1) {
       setIsDragging(true);
       dragStartRef.current = {
         x: e.clientX,
         y: e.clientY,
-        tx: viewTransform.x,
-        ty: viewTransform.y,
+        tx: current.x,
+        ty: current.y,
       };
     } else if (pointersRef.current.size === 2) {
       const container = containerRef.current;
+      const stage = stageRef.current;
       const rect = container?.getBoundingClientRect();
       const pts = Array.from(pointersRef.current.values());
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      const midX = (pts[0].x + pts[1].x) / 2 - (rect?.left ?? 0);
-      const midY = (pts[0].y + pts[1].y) / 2 - (rect?.top ?? 0);
+      const midX =
+        (pts[0].x + pts[1].x) / 2 - (rect?.left ?? 0) - (stage?.offsetLeft ?? 0);
+      const midY =
+        (pts[0].y + pts[1].y) / 2 - (rect?.top ?? 0) - (stage?.offsetTop ?? 0);
 
       pinchStartRef.current = {
         dist,
-        scale: viewTransform.scale,
+        scale: current.scale,
         midX,
         midY,
-        tx: viewTransform.x,
-        ty: viewTransform.y,
+        tx: current.x,
+        ty: current.y,
       };
       dragStartRef.current = null;
     }
@@ -350,15 +590,20 @@ export function VenueMapExplorer() {
       const nextScale = clampScale(pinchStartRef.current.scale * ratio);
       const scaleChange = nextScale / pinchStartRef.current.scale;
 
-      setViewTransform({
-        scale: nextScale,
-        x:
-          pinchStartRef.current.midX -
-          (pinchStartRef.current.midX - pinchStartRef.current.tx) * scaleChange,
-        y:
-          pinchStartRef.current.midY -
-          (pinchStartRef.current.midY - pinchStartRef.current.ty) * scaleChange,
-      });
+      applyStageTransform(
+        {
+          scale: nextScale,
+          x:
+            pinchStartRef.current.midX -
+            (pinchStartRef.current.midX - pinchStartRef.current.tx) *
+              scaleChange,
+          y:
+            pinchStartRef.current.midY -
+            (pinchStartRef.current.midY - pinchStartRef.current.ty) *
+              scaleChange,
+        },
+        false,
+      );
       didDragRef.current = true;
     } else if (pointersRef.current.size === 1 && dragStartRef.current) {
       const dx = e.clientX - dragStartRef.current.x;
@@ -370,11 +615,14 @@ export function VenueMapExplorer() {
         }
       }
       if (didDragRef.current) {
-        setViewTransform((prev) => ({
-          ...prev,
-          x: dragStartRef.current ? dragStartRef.current.tx + dx : prev.x,
-          y: dragStartRef.current ? dragStartRef.current.ty + dy : prev.y,
-        }));
+        applyStageTransform(
+          {
+            scale: transformRef.current.scale,
+            x: dragStartRef.current.tx + dx,
+            y: dragStartRef.current.ty + dy,
+          },
+          false,
+        );
       }
     }
   };
@@ -395,27 +643,34 @@ export function VenueMapExplorer() {
 
   const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     const container = containerRef.current;
-    if (!container) return;
+    const stage = stageRef.current;
+    if (!container || !stage) return;
     const rect = container.getBoundingClientRect();
-    const cx = e.clientX - rect.left;
-    const cy = e.clientY - rect.top;
+    const cx = e.clientX - rect.left - stage.offsetLeft;
+    const cy = e.clientY - rect.top - stage.offsetTop;
     const delta = e.deltaY < 0 ? 0.35 : -0.35;
-    zoomAtPoint(delta, cx, cy);
+    zoomAtPoint(delta, cx, cy, false);
   };
 
-  const handleSpotSelect = (spot: VenueSpot) => {
+  // Klik langsung pada booth di peta: langsung buka Bottom Sheet secara instan tanpa memaksa zoom ulang peta di belakang modal
+  const handleSpotSelect = useCallback((spot: VenueSpot) => {
     if (didDragRef.current) return;
     setSelectedSpotId(spot.id);
-    flyToSpot(spot);
     setIsSearchOpen(false);
-  };
+  }, []);
 
-  const handleSelectSearchResult = (spot: VenueSpot) => {
-    setSelectedSpotId(spot.id);
-    flyToSpot(spot);
-    setIsSearchOpen(false);
-    setSearchQuery("");
-  };
+  // Pilih dari hasil pencarian: buka Bottom Sheet + arahkan kamera ke booth yang dicari
+  const handleSelectSearchResult = useCallback(
+    (spot: VenueSpot) => {
+      setSelectedSpotId(spot.id);
+      setIsSearchOpen(false);
+      setSearchQuery("");
+      requestAnimationFrame(() => {
+        flyToSpot(spot);
+      });
+    },
+    [flyToSpot],
+  );
 
   return (
     <div className="relative flex h-dvh w-screen flex-col overflow-hidden bg-[#FFF9F0] text-[#2B2927]">
@@ -432,16 +687,7 @@ export function VenueMapExplorer() {
                 title="Kembali ke Dashboard Peserta"
                 aria-label="Kembali ke Dashboard Peserta"
               >
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
+                <BackLinkIcon />
               </Link>
 
               <div className="relative flex-1 min-w-0">
@@ -585,127 +831,35 @@ export function VenueMapExplorer() {
           }`}
         >
           <div
+            ref={stageRef}
             style={{
-              transform: `translate3d(${viewTransform.x}px, ${viewTransform.y}px, 0) scale(${viewTransform.scale})`,
+              transform: "translate3d(0px, 0px, 0) scale(1)",
               transformOrigin: "0 0",
-              transition: isDragging
-                ? "none"
-                : "transform 240ms cubic-bezier(0.16, 1, 0.3, 1)",
             }}
-            className="flex h-full w-full items-center justify-center will-change-transform"
+            className="relative h-full w-full"
           >
-            <svg
-              viewBox={`0 0 ${VENUE_MAP_WIDTH} ${VENUE_MAP_HEIGHT}`}
-              className="h-full w-full max-h-full max-w-full"
-              role="img"
-              aria-label="Denah Interaktif UTY Growpath Expo Season 4"
-            >
-              {/* Layer 1: Vector SVG Map Utama (tajam di semua level zoom) */}
-              <image
-                href={mapConfig.svgPath}
-                x="0"
-                y="0"
-                width={VENUE_MAP_WIDTH}
-                height={VENUE_MAP_HEIGHT}
-                preserveAspectRatio="xMidYMid meet"
-              />
-
-              {/* Layer 2: Interactive Hitbox & Highlight Overlay */}
-              {mapConfig.spots.map((spot) => {
-                const isSelected = selectedSpotId === spot.id;
-                const isFilteredOut =
-                  activeCategory !== "all" && spot.category !== activeCategory;
-                const isHighlightedCategory =
-                  activeCategory !== "all" && spot.category === activeCategory;
-                const tenant =
-                  spot.isKwuTenant && spot.boothNumber !== undefined
-                    ? tenantByBooth.get(spot.boothNumber)
-                    : undefined;
-
-                const ariaLabel = tenant
-                  ? `${spot.title}, ${tenant.tenantName}${tenant.category?.trim() ? `, ${tenant.category}` : ""}`
-                  : spot.title;
-
-                return (
-                  <g
-                    key={spot.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={ariaLabel}
-                    onClick={() => handleSpotSelect(spot)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleSpotSelect(spot);
-                      }
-                    }}
-                    className="cursor-pointer focus:outline-none"
-                  >
-                    {/* Veil lembut saat area tidak masuk filter aktif */}
-                    {isFilteredOut && (
-                      <rect
-                        x={spot.x - 2}
-                        y={spot.y - 2}
-                        width={spot.w + 4}
-                        height={spot.h + 4}
-                        rx={spot.rx ?? 14}
-                        fill="rgba(255, 249, 240, 0.78)"
-                      />
-                    )}
-
-                    {/* Highlight border untuk kategori yang sedang difilter */}
-                    {isHighlightedCategory && !isSelected && (
-                      <rect
-                        x={spot.x - 4}
-                        y={spot.y - 4}
-                        width={spot.w + 8}
-                        height={spot.h + 8}
-                        rx={(spot.rx ?? 14) + 3}
-                        fill="rgba(255, 255, 255, 0.14)"
-                        stroke="#1F3654"
-                        strokeWidth="8"
-                      />
-                    )}
-
-                    {/* Selection ring tegas untuk booth/area yang sedang dipilih */}
-                    {isSelected && (
-                      <>
-                        <rect
-                          x={spot.x - 10}
-                          y={spot.y - 10}
-                          width={spot.w + 20}
-                          height={spot.h + 20}
-                          rx={(spot.rx ?? 14) + 6}
-                          fill="none"
-                          stroke="#FFFFFF"
-                          strokeWidth="14"
-                        />
-                        <rect
-                          x={spot.x - 10}
-                          y={spot.y - 10}
-                          width={spot.w + 20}
-                          height={spot.h + 20}
-                          rx={(spot.rx ?? 14) + 6}
-                          fill="rgba(31, 54, 84, 0.12)"
-                          stroke="#1F3654"
-                          strokeWidth="9"
-                        />
-                      </>
-                    )}
-
-                    {/* Hitbox transparan penuh agar seluruh area mudah disentuh */}
-                    <rect
-                      x={spot.x}
-                      y={spot.y}
-                      width={spot.w}
-                      height={spot.h}
-                      rx={spot.rx ?? 14}
-                      fill="transparent"
-                    />
-                  </g>
-                );
-              })}
-            </svg>
+            <VenueStaticBaseMap
+              svgPath={mapConfig.svgPath}
+              isLoaded={isMapLoaded}
+              onLoaded={handleMapLoaded}
+            />
+            {!isMapLoaded && (
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+                <CenteredLoader
+                  label="Memuat denah venue..."
+                  size="lg"
+                  className="rounded-2xl border border-[#E6D6BC] bg-[#FFF9F0]/95 px-5 py-4"
+                />
+              </div>
+            )}
+            <VenueSpotsOverlay
+              spots={mapConfig.spots}
+              spotById={spotById}
+              tenantByBooth={tenantByBooth}
+              activeCategory={activeCategory}
+              selectedSpotId={selectedSpotId}
+              onSelectSpot={handleSpotSelect}
+            />
           </div>
         </div>
 
@@ -933,25 +1087,10 @@ export function VenueMapExplorer() {
                 /* ========== DETAIL BOOTH TENANT KWU (1-79 / 1-77) ========== */
                 <>
                   {fetchStatus === "loading" && (
-                    <div className="space-y-4" aria-busy="true" aria-label="Memuat detail tenant">
-                      <div className="space-y-2">
-                        <div className="h-3 w-24 animate-pulse rounded bg-[#EFE4D4]" />
-                        <div className="h-6 w-3/4 animate-pulse rounded-lg bg-[#EFE4D4]" />
-                        <div className="h-5 w-36 animate-pulse rounded-md bg-[#F4ECE0]" />
-                      </div>
-                      <div className="space-y-2.5 border-t border-[#F2E6D3] pt-4">
-                        <div className="h-3.5 w-28 animate-pulse rounded bg-[#EFE4D4]" />
-                        {[1, 2, 3].map((row) => (
-                          <div
-                            key={row}
-                            className="flex items-center justify-between rounded-xl border border-[#F2E6D3] p-3"
-                          >
-                            <div className="h-4 w-40 animate-pulse rounded bg-[#EFE4D4]" />
-                            <div className="h-4 w-16 animate-pulse rounded bg-[#F4ECE0]" />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    <CenteredLoader
+                      label="Memuat detail tenant..."
+                      className="min-h-[180px]"
+                    />
                   )}
 
                   {fetchStatus === "error" && (
@@ -1030,24 +1169,12 @@ export function VenueMapExplorer() {
                         </h4>
 
                         {productsStatus === "loading" && (
-                          <div
-                            className="space-y-2"
-                            aria-busy="true"
-                            aria-label="Memuat daftar produk"
-                          >
-                            {[1, 2, 3].map((row) => (
-                              <div
-                                key={row}
-                                className="flex items-center justify-between rounded-xl border border-[#F2E6D3] p-3"
-                              >
-                                <div className="space-y-1.5">
-                                  <div className="h-4 w-36 animate-pulse rounded bg-[#EFE4D4]" />
-                                  <div className="h-3 w-24 animate-pulse rounded bg-[#F4ECE0]" />
-                                </div>
-                                <div className="h-4 w-16 animate-pulse rounded bg-[#EFE4D4]" />
-                              </div>
-                            ))}
-                          </div>
+                          <CenteredLoader
+                            label={getTenantItemsLoadingText(
+                              selectedTenant.category,
+                            )}
+                            className="min-h-[140px] rounded-2xl border border-[#EFE3CF] bg-[#FFFBF4]"
+                          />
                         )}
 
                         {productsStatus === "error" && (

@@ -11,7 +11,14 @@ export async function GET(
 
   try {
     const products = await fetchTenantProductsFromCashflow(id);
-    return Response.json({ products });
+    return Response.json(
+      { products },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=15, stale-while-revalidate=30",
+        },
+      },
+    );
   } catch (error) {
     if (error instanceof CashflowApiError) {
       return Response.json(
