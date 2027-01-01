@@ -11,14 +11,21 @@ import {
   type VenueZoneCategory,
 } from "@/data/venue-map";
 import {
+  fetchVenueTenantProducts,
   fetchVenueTenants,
   formatRupiah,
   getTenantEmptyItemsText,
   getTenantItemListHeading,
+  type TenantMenuItem,
   type VenueTenant,
 } from "@/lib/venue-tenant-service";
 
 type FetchStatus = "loading" | "ready" | "empty" | "error";
+type TenantProductEntry = {
+  status: "ready" | "error";
+  items: TenantMenuItem[];
+  error: string | null;
+};
 
 const MIN_SCALE = 1;
 const MAX_SCALE = 5.5;
@@ -29,11 +36,16 @@ export function VenueMapExplorer() {
   // Hari aktif dikendalikan penuh dari response API (sisi admin)
   const [activeDay, setActiveDay] = useState<VenueDay>(1);
 
-  // Tenant fetch states (fetch semua tenant sekaligus di awal)
+  // Tenant fetch states (fetch daftar seluruh tenant di awal)
   const [fetchStatus, setFetchStatus] = useState<FetchStatus>("loading");
   const [tenants, setTenants] = useState<VenueTenant[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [retryTick, setRetryTick] = useState(0);
+
+  // Cache & state produk per-tenant (diambil saat booth diklik, tersimpan selama sesi)
+  const [productsByTenant, setProductsByTenant] = useState<
+    Record<string, TenantProductEntry>
+  >({});
 
   // Map transform state (atomik agar pan, zoom, dan reset selalu sinkron)
   const [viewTransform, setViewTransform] = useState({ scale: 1, x: 0, y: 0 });
@@ -122,6 +134,66 @@ export function VenueMapExplorer() {
     }
     return tenantByBooth.get(selectedSpot.boothNumber) ?? null;
   }, [selectedSpot, tenantByBooth]);
+
+  const selectedTenantId = selectedTenant?.id ?? null;
+  const currentProductEntry = selectedTenantId
+    ? productsByTenant[selectedTenantId]
+    : undefined;
+  const isSelectedTenantCached = Boolean(currentProductEntry);
+  const productsStatus: "loading" | "ready" | "error" = currentProductEntry
+    ? currentProductEntry.status
+    : "loading";
+  const selectedProducts = currentProductEntry?.items ?? [];
+  const productsError = currentProductEntry?.error ?? null;
+
+  // Fetch produk milik tenant yang sedang diklik bila belum ada di cache sesi
+  useEffect(() => {
+    if (!selectedTenantId || isSelectedTenantCached) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const targetTenantId = selectedTenantId;
+
+    async function loadTenantProducts() {
+      try {
+        const items = await fetchVenueTenantProducts(targetTenantId, {
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+
+        setProductsByTenant((prev) => ({
+          ...prev,
+          [targetTenantId]: { status: "ready", items, error: null },
+        }));
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        const message =
+          err instanceof Error
+            ? err.message
+            : "Gagal memuat daftar produk tenant.";
+        setProductsByTenant((prev) => ({
+          ...prev,
+          [targetTenantId]: { status: "error", items: [], error: message },
+        }));
+      }
+    }
+
+    void loadTenantProducts();
+
+    return () => {
+      controller.abort();
+    };
+  }, [selectedTenantId, isSelectedTenantCached]);
+
+  const handleRetryProductsFetch = useCallback(() => {
+    if (!selectedTenantId) return;
+    setProductsByTenant((prev) => {
+      const next = { ...prev };
+      delete next[selectedTenantId];
+      return next;
+    });
+  }, [selectedTenantId]);
 
   // Tutup Bottom Sheet atau dropdown search dengan tombol Escape
   useEffect(() => {
@@ -222,8 +294,7 @@ export function VenueMapExplorer() {
         const tenantCategory = tenant?.category?.trim() ?? "";
         const tenantMatch = tenant
           ? tenant.tenantName.toLowerCase().includes(q) ||
-            tenantCategory.toLowerCase().includes(q) ||
-            tenant.menus.some((menu) => menu.name.toLowerCase().includes(q))
+            tenantCategory.toLowerCase().includes(q)
           : false;
 
         if (!spotMatch && !tenantMatch) return null;
@@ -958,34 +1029,91 @@ export function VenueMapExplorer() {
                           {getTenantItemListHeading(selectedTenant.category)}
                         </h4>
 
-                        {selectedTenant.menus.length > 0 ? (
-                          <ul className="divide-y divide-[#F2E6D3] rounded-2xl border border-[#EFE3CF] bg-white">
-                            {selectedTenant.menus.map((menu) => (
-                              <li
-                                key={menu.id}
-                                className="flex items-center justify-between gap-3 px-4 py-3"
+                        {productsStatus === "loading" && (
+                          <div
+                            className="space-y-2"
+                            aria-busy="true"
+                            aria-label="Memuat daftar produk"
+                          >
+                            {[1, 2, 3].map((row) => (
+                              <div
+                                key={row}
+                                className="flex items-center justify-between rounded-xl border border-[#F2E6D3] p-3"
                               >
-                                <div className="min-w-0">
-                                  <p className="text-sm font-semibold text-[#2B2927]">
-                                    {menu.name}
-                                  </p>
-                                  {menu.note && (
-                                    <p className="mt-0.5 text-xs text-[#665F57]">
-                                      {menu.note}
-                                    </p>
-                                  )}
+                                <div className="space-y-1.5">
+                                  <div className="h-4 w-36 animate-pulse rounded bg-[#EFE4D4]" />
+                                  <div className="h-3 w-24 animate-pulse rounded bg-[#F4ECE0]" />
                                 </div>
-                                <span className="shrink-0 font-bold tabular-nums text-sm text-[#1F3654]">
-                                  {formatRupiah(menu.price)}
-                                </span>
-                              </li>
+                                <div className="h-4 w-16 animate-pulse rounded bg-[#EFE4D4]" />
+                              </div>
                             ))}
-                          </ul>
-                        ) : (
-                          <p className="rounded-xl border border-[#EFE3CF] bg-[#FFFBF4] px-4 py-3 text-xs text-[#665F57]">
-                            {getTenantEmptyItemsText(selectedTenant.category)}
-                          </p>
+                          </div>
                         )}
+
+                        {productsStatus === "error" && (
+                          <div className="rounded-xl border border-[#E7B5B5] bg-[#FEF2F2] p-3.5 text-center">
+                            <p className="text-xs leading-relaxed text-[#7F2D2D]">
+                              {productsError ??
+                                "Gagal memuat daftar produk tenant."}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={handleRetryProductsFetch}
+                              className="mt-2.5 min-h-[38px] cursor-pointer rounded-lg bg-[#B42323] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#911B1B]"
+                            >
+                              Coba Lagi
+                            </button>
+                          </div>
+                        )}
+
+                        {productsStatus === "ready" &&
+                          (selectedProducts.length > 0 ? (
+                            <ul className="divide-y divide-[#F2E6D3] rounded-2xl border border-[#EFE3CF] bg-white">
+                              {selectedProducts.map((menu) => (
+                                <li
+                                  key={menu.id}
+                                  className="flex items-start justify-between gap-3 px-4 py-3"
+                                >
+                                  <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                      <p
+                                        className={`text-sm font-semibold ${
+                                          menu.isOutOfStock
+                                            ? "text-[#7D756B]"
+                                            : "text-[#2B2927]"
+                                        }`}
+                                      >
+                                        {menu.name}
+                                      </p>
+                                      {menu.isOutOfStock && (
+                                        <span className="rounded bg-[#FDE8E8] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#9B1C1C]">
+                                          Habis
+                                        </span>
+                                      )}
+                                    </div>
+                                    {menu.description && (
+                                      <p className="mt-0.5 text-xs leading-relaxed text-[#665F57]">
+                                        {menu.description}
+                                      </p>
+                                    )}
+                                  </div>
+                                  <span
+                                    className={`shrink-0 pt-0.5 text-sm font-bold tabular-nums ${
+                                      menu.isOutOfStock
+                                        ? "text-[#8A8279]"
+                                        : "text-[#1F3654]"
+                                    }`}
+                                  >
+                                    {formatRupiah(menu.price)}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className="rounded-xl border border-[#EFE3CF] bg-[#FFFBF4] px-4 py-3 text-xs text-[#665F57]">
+                              {getTenantEmptyItemsText(selectedTenant.category)}
+                            </p>
+                          ))}
                       </div>
                     </div>
                   )}
