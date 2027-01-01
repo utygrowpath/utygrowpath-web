@@ -16,20 +16,26 @@ export interface TenantMenuItem {
   id: string;
   name: string;
   price: number;
-  note?: string;
+  description?: string;
+  stock?: number | null;
+  isOutOfStock?: boolean;
 }
 
 export interface VenueTenant {
+  id: string;
   boothNumber: number;
   tenantName: string;
   category?: TenantBusinessCategory | null;
-  menus: TenantMenuItem[];
 }
 
 export interface VenueTenantsPayload {
   /** Hari aktif yang ditentukan dari sisi admin / API Cashflow */
   activeDay: VenueDay;
   tenants: VenueTenant[];
+}
+
+export interface VenueTenantProductsPayload {
+  products: TenantMenuItem[];
 }
 
 export function formatRupiah(amount: number): string {
@@ -61,23 +67,34 @@ export function getTenantEmptyItemsText(category?: string | null): string {
   return "Daftar produk untuk tenant ini belum ditambahkan.";
 }
 
-export interface FetchVenueTenantsOptions {
+export interface FetchSignalOptions {
   signal?: AbortSignal;
 }
 
+async function parseErrorMessage(
+  response: Response,
+  fallbackMessage: string,
+): Promise<string> {
+  try {
+    const errBody = (await response.json()) as {
+      message?: string;
+      error?: string;
+    };
+    return errBody.message || errBody.error || fallbackMessage;
+  } catch {
+    return fallbackMessage;
+  }
+}
+
 /**
- * Service fetch seluruh data tenant sekaligus di awal beserta hari aktif (activeDay).
- * Secara default memanggil Route Handler internal `/api/venue-tenants` (atau URL override
- * pada NEXT_PUBLIC_CASHFLOW_VENUE_API_URL).
+ * Fetch daftar seluruh tenant aktif sekaligus di awal saat halaman dibuka.
  */
 export async function fetchVenueTenants(
-  options: FetchVenueTenantsOptions = {},
+  options: FetchSignalOptions = {},
 ): Promise<VenueTenantsPayload> {
   const { signal } = options;
-  const endpoint =
-    process.env.NEXT_PUBLIC_CASHFLOW_VENUE_API_URL || "/api/venue-tenants";
 
-  const response = await fetch(endpoint, {
+  const response = await fetch("/api/venue-tenants", {
     method: "GET",
     headers: { Accept: "application/json" },
     signal,
@@ -85,16 +102,11 @@ export async function fetchVenueTenants(
   });
 
   if (!response.ok) {
-    let serverMessage: string | undefined;
-    try {
-      const errBody = (await response.json()) as { message?: string; error?: string };
-      serverMessage = errBody.message || errBody.error;
-    } catch {
-      // Abaikan jika body error bukan JSON
-    }
-    throw new Error(
-      serverMessage || `Gagal memuat data tenant (HTTP ${response.status}).`,
+    const message = await parseErrorMessage(
+      response,
+      `Gagal memuat data tenant (HTTP ${response.status}).`,
     );
+    throw new Error(message);
   }
 
   const json = (await response.json()) as Partial<VenueTenantsPayload>;
@@ -105,4 +117,35 @@ export async function fetchVenueTenants(
     activeDay: resolvedDay,
     tenants: resolvedTenants,
   };
+}
+
+/**
+ * Fetch daftar produk/menu aktif milik 1 tenant saat booth diklik.
+ */
+export async function fetchVenueTenantProducts(
+  tenantId: string,
+  options: FetchSignalOptions = {},
+): Promise<TenantMenuItem[]> {
+  const { signal } = options;
+
+  const response = await fetch(
+    `/api/venue-tenants/${encodeURIComponent(tenantId)}/products`,
+    {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      signal,
+      cache: "no-store",
+    },
+  );
+
+  if (!response.ok) {
+    const message = await parseErrorMessage(
+      response,
+      `Gagal memuat daftar produk (HTTP ${response.status}).`,
+    );
+    throw new Error(message);
+  }
+
+  const json = (await response.json()) as Partial<VenueTenantProductsPayload>;
+  return Array.isArray(json.products) ? json.products : [];
 }
