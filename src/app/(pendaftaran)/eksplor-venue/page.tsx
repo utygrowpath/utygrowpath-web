@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function EksplorVenuePage() {
   return (
-    <main className="relative h-dvh w-screen overflow-hidden bg-[#faf4ea]">
+    <main className="relative h-dvh w-screen overflow-hidden bg-[#FFF9F0]">
       <VenueMapExplorer />
     </main>
   );
