@@ -231,10 +231,10 @@ const UMK_EXTERNAL_SPOTS: VenueSpot[] = UMK_EXTERNAL_COORDS.map((item) => ({
   id: item.id,
   isKwuTenant: false,
   label: "UMK 3x2",
-  title: `${item.label} (3x2m)`,
+  title: `${item.label}`,
   category: "umk-external",
   description:
-    "Area tenant eksternal & UMKM umum berukuran 3x2 meter yang turut meramaikan UTY Growpath Expo Season 4.",
+    "Area tenant UMKM umum yang turut meramaikan UTY Growpath Expo Season 4.",
   x: item.x,
   y: item.y,
   w: 138,
@@ -442,7 +442,7 @@ const STATIC_AREA_SPOTS: VenueSpot[] = [
     title: "Meja Registrasi & Check-In",
     category: "facility",
     description:
-      "Titik registrasi dan verifikasi kehadiran pengunjung tepat di luar pintu masuk utama.",
+      "Titik registrasi dan verifikasi kehadiran pengunjung, talent, dan peserta tenant tepat di luar pintu masuk utama.",
     x: 247,
     y: 1533,
     w: 100,
@@ -457,7 +457,7 @@ const STATIC_AREA_SPOTS: VenueSpot[] = [
     title: "Area Photo Booth",
     category: "facility",
     description:
-      "Spot foto resmi UTY Growpath Expo Season 4 di area luar dekat pintu masuk utama.",
+      "Spot foto Growpath Expo Season 4 di area luar dekat pintu masuk utama.",
     x: 527,
     y: 1533,
     w: 100,
@@ -472,7 +472,7 @@ const STATIC_AREA_SPOTS: VenueSpot[] = [
     title: "Area Photo Box",
     category: "facility",
     description:
-      "Spot foto instan (Photo Box) di pojok kanan atas venue dekat area panggung.",
+      "Area Photo Box di pojok kanan atas venue disekitar panggung utama.",
     x: 3067,
     y: 230,
     w: 100,
